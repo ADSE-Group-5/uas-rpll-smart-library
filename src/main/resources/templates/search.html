@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian Buku - Asisten Perpustakaan Cerdas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; }
+        .navbar { background: #1a73e8; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { font-size: 1.3rem; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+        .navbar nav a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .search-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .search-box h2 { color: #1a73e8; margin-bottom: 10px; }
+        .search-box p { color: #666; margin-bottom: 20px; font-size: 0.9rem; }
+        .search-form { display: flex; gap: 10px; }
+        .search-form input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        .search-form button { padding: 12px 24px; background: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .search-form button:hover { background: #1557b0; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab { padding: 8px 20px; border: 2px solid #1a73e8; border-radius: 20px; cursor: pointer; font-size: 0.9rem; color: #1a73e8; background: white; }
+        .tab.active { background: #1a73e8; color: white; }
+        .results { display: flex; flex-direction: column; gap: 15px; }
+        .result-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 1px 5px rgba(0,0,0,0.08); }
+        .result-card h3 { color: #333; margin-bottom: 5px; }
+        .result-card .meta { color: #666; font-size: 0.85rem; margin-bottom: 8px; }
+        .result-card .synopsis { color: #555; font-size: 0.9rem; line-height: 1.5; }
+        .result-card .score { color: #1a73e8; font-weight: bold; font-size: 0.85rem; }
+        .no-results { text-align: center; color: #999; padding: 40px; }
+        .loading { text-align: center; color: #666; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Asisten Perpustakaan Cerdas</h1>
+        <nav>
+            <a href="/chat">Chat</a>
+            <a href="/search">Pencarian Buku</a>
+            <a href="/books">Daftar Buku</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <h2>Pencarian Buku Semantik</h2>
+            <p>Cari buku berdasarkan makna, bukan hanya kata kunci. Contoh: "novel tentang petualangan di laut" atau "buku filsafat tentang kehidupan"</p>
+            <div class="tabs">
+                <div class="tab active" onclick="setSearchMode('semantic')" id="tabSemantic">Pencarian Semantik</div>
+                <div class="tab" onclick="setSearchMode('keyword')" id="tabKeyword">Pencarian Kata Kunci</div>
+            </div>
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Masukkan deskripsi atau kata kunci buku..." onkeypress="if(event.key==='Enter') doSearch()">
+                <button onclick="doSearch()">Cari</button>
+            </div>
+        </div>
+
+        <div class="results" id="results"></div>
+    </div>
+
+    <script>
+        let searchMode = 'semantic';
+
+        function setSearchMode(mode) {
+            searchMode = mode;
+            document.getElementById('tabSemantic').className = mode === 'semantic' ? 'tab active' : 'tab';
+            document.getElementById('tabKeyword').className = mode === 'keyword' ? 'tab active' : 'tab';
+            document.getElementById('searchInput').placeholder = mode === 'semantic'
+                ? 'Masukkan deskripsi atau kata kunci buku...'
+                : 'Masukkan kata kunci...';
+        }
+
+        async function doSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="loading">Mencari...</div>';
+
+            try {
+                let data;
+                if (searchMode === 'semantic') {
+                    const response = await fetch('/search/semantic', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: query, topK: '5' })
+                    });
+                    data = await response.json();
+                    renderSemanticResults(data);
+                } else {
+                    const response = await fetch('/search/keyword?keyword=' + encodeURIComponent(query));
+                    data = await response.json();
+                    renderKeywordResults(data);
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = '<div class="no-results">Terjadi kesalahan saat mencari.</div>';
+            }
+        }
+
+        function renderSemanticResults(results) {
+            const resultsDiv = document.getElementById('results');
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<div class="no-results">Tidak ditemukan buku yang cocok.</div>';
+                return;
+            }
+            resultsDiv.innerHTML = results.map(r => `
+                <div class="result-card">
+                    <h3>${r.metadata.title || 'Untitled'}</h3>
+                    <div class="meta">Penulis: ${r.metadata.author || '-'} | Kategori: ${r.metadata.category || '-'}</div>
+                    <div class="synopsis">${r.content}</div>
+                    <div class="score">Skor Kemiripan: ${(r.score * 100).toFixed(1)}%</div>
+                </div>
+            `).join('');
+        }
+
+        function renderKeywordResults(results) {
+            const resultsDiv = document.getElementById('results');
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<div class="no-results">Tidak ditemukan buku yang cocok.</div>';
+                return;
+            }
+            resultsDiv.innerHTML = results.map(r => `
+                <div class="result-card">
+                    <h3>${r.title}</h3>
+                    <div class="meta">Penulis: ${r.author} | Kategori: ${r.category} | Tersedia: ${r.available} eksemplar</div>
+                    <div class="synopsis">${r.synopsis}</div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

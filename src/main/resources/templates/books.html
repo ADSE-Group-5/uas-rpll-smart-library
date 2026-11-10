@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku - Asisten Perpustakaan Cerdas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; }
+        .navbar { background: #1a73e8; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { font-size: 1.3rem; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+        .navbar nav a:hover { text-decoration: underline; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h2 { color: #1a73e8; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        th { background: #1a73e8; color: white; padding: 14px 16px; text-align: left; font-size: 0.9rem; }
+        td { padding: 12px 16px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        tr:hover { background: #f8f9ff; }
+        .status-available { color: #0d8a0d; font-weight: bold; }
+        .status-unavailable { color: #cc0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Asisten Perpustakaan Cerdas</h1>
+        <nav>
+            <a href="/chat">Chat</a>
+            <a href="/search">Pencarian Buku</a>
+            <a href="/books">Daftar Buku</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h2>Daftar Buku Perpustakaan</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Judul</th>
+                    <th>Penulis</th>
+                    <th>ISBN</th>
+                    <th>Kategori</th>
+                    <th>Tahun</th>
+                    <th>Tersedia</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book, iterStat : ${books}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${book.title}">Judul Buku</td>
+                    <td th:text="${book.author}">Penulis</td>
+                    <td th:text="${book.isbn}">ISBN</td>
+                    <td th:text="${book.category.name}">Kategori</td>
+                    <td th:text="${book.publishedYear}">2024</td>
+                    <td th:text="${book.availableCopies + '/' + book.totalCopies}">3/5</td>
+                    <td>
+                        <span th:if="${book.available}" class="status-available">Tersedia</span>
+                        <span th:unless="${book.available}" class="status-unavailable">Tidak Tersedia</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
