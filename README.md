@@ -127,9 +127,9 @@ src/main/java/com/smartlibrary/
 
 | No | Nama | NIM |
 |----|------|-----|
-| 1 | [ISI MANUAL] | [ISI MANUAL] |
-| 2 | [ISI MANUAL] | [ISI MANUAL] |
-| 3 | [ISI MANUAL] | [ISI MANUAL] |
+| 1 | Narendra Yusuf Khaerudin | 12409011030064 |
+| 2 | Nayla Taqiyya | 12409011010002 |
+| 3 | Adelia Dheanty | 12409011010023 |
 
 ## Lisensi
 
