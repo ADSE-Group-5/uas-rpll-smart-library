@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor User as Pengguna
+    participant SC as SearchController
+    participant BES as BookEmbeddingService
+    participant VS as VectorStore (PgVector)
+    participant EM as OpenAI Embedding Model
+
+    User->>SC: POST /search/semantic {query, topK}
+    SC->>BES: searchSimilarBooks(query, topK)
+    BES->>VS: similaritySearch(SearchRequest)
+    VS->>EM: embed query text
+    EM-->>VS: query embedding vector
+    VS->>VS: HNSW index cosine search in PostgreSQL
+    VS-->>BES: List of Document (ranked by score)
+    BES-->>SC: List of Document
+    SC-->>User: JSON results [{content, metadata, score}]

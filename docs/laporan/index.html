@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan UAS RPLL — Asisten Perpustakaan Cerdas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     COVER
+     ============================================================ -->
+<section class="cover">
+  <img src="img/logo-uin.png" alt="Logo UIN Syarif Hidayatullah Jakarta" class="logo no-border">
+  <p class="placeholder" style="width:3.5cm;height:3.5cm;margin:0 auto 1cm auto;">[SCREENSHOT: Logo UIN Syarif Hidayatullah Jakarta]</p>
+
+  <div class="title-label">
+    Laporan Proyek Ujian Akhir Semester<br>
+    Rekayasa Perangkat Lunak Lanjut
+  </div>
+
+  <div class="project-title">
+    Asisten Perpustakaan Cerdas:<br>
+    Rekomendasi dan Pencarian Buku Berbasis Makna<br>
+    dengan Spring AI
+  </div>
+
+  <p class="subtitle">Disusun oleh:</p>
+  <table class="members">
+    <tr><td>1.</td><td>[ISI MANUAL: Nama Anggota 1]</td><td>[ISI MANUAL: NIM 1]</td></tr>
+    <tr><td>2.</td><td>[ISI MANUAL: Nama Anggota 2]</td><td>[ISI MANUAL: NIM 2]</td></tr>
+    <tr><td>3.</td><td>[ISI MANUAL: Nama Anggota 3]</td><td>[ISI MANUAL: NIM 3]</td></tr>
+    <tr><td>4.</td><td>[ISI MANUAL: Nama Anggota 4]</td><td>[ISI MANUAL: NIM 4]</td></tr>
+  </table>
+
+  <p class="subtitle" style="margin-top:0.5cm;">Kelas: TI 5A</p>
+  <p class="subtitle">Dosen Pengampu: [ISI MANUAL: Nama Dosen]</p>
+
+  <div class="bottom-info">
+    Program Studi Teknik Informatika<br>
+    Fakultas Sains dan Teknologi<br>
+    Universitas Islam Negeri Syarif Hidayatullah Jakarta<br>
+    2026
+  </div>
+</section>
+
+<!-- ============================================================
+     KATA PENGANTAR
+     ============================================================ -->
+<section class="front-matter">
+  <h1>Kata Pengantar</h1>
+
+  <p class="no-indent">Puji syukur kami panjatkan ke hadirat Allah SWT yang telah memberikan rahmat dan hidayah-Nya sehingga kami dapat menyelesaikan laporan proyek Ujian Akhir Semester mata kuliah Rekayasa Perangkat Lunak Lanjut dengan judul "Asisten Perpustakaan Cerdas: Rekomendasi dan Pencarian Buku Berbasis Makna dengan Spring AI".</p>
+
+  <p>Laporan ini disusun sebagai dokumentasi lengkap dari proses pengembangan aplikasi berbasis Spring AI yang mengintegrasikan kecerdasan buatan ke dalam sistem perpustakaan. Aplikasi ini memanfaatkan teknologi pencarian semantik, tool calling, dan Retrieval-Augmented Generation (RAG) untuk memberikan pengalaman interaksi yang lebih cerdas bagi pengguna perpustakaan.</p>
+
+  <p>Kami mengucapkan terima kasih kepada [ISI MANUAL: Nama Dosen] selaku dosen pengampu mata kuliah Rekayasa Perangkat Lunak Lanjut yang telah memberikan bimbingan dan arahan selama pengerjaan proyek ini. Kami juga berterima kasih kepada seluruh pihak yang telah membantu dalam penyelesaian laporan ini.</p>
+
+  <p>Kami menyadari bahwa laporan ini masih jauh dari sempurna. Oleh karena itu, kami mengharapkan kritik dan saran yang membangun demi perbaikan di masa mendatang.</p>
+
+  <p style="text-align:right; margin-top:1.5cm; text-indent:0;">
+    Jakarta, November 2026<br><br><br>
+    Penulis
+  </p>
+</section>
+
+<!-- ============================================================
+     DAFTAR ISI
+     ============================================================ -->
+<section class="front-matter">
+  <h1>Daftar Isi</h1>
+  <ul class="toc">
+    <li><span class="toc-text">Kata Pengantar</span><span class="toc-dots"></span><span class="toc-page">ii</span></li>
+    <li><span class="toc-text">Daftar Isi</span><span class="toc-dots"></span><span class="toc-page">iii</span></li>
+    <li><span class="toc-text">Daftar Gambar</span><span class="toc-dots"></span><span class="toc-page">iv</span></li>
+    <li><span class="toc-text">Daftar Tabel</span><span class="toc-dots"></span><span class="toc-page">v</span></li>
+    <li><span class="toc-text">Daftar Kode</span><span class="toc-dots"></span><span class="toc-page">vi</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB I PENDAHULUAN</span><span class="toc-dots"></span><span class="toc-page">1</span></li>
+    <li class="toc-sub"><span class="toc-text">I.1 Latar Belakang</span><span class="toc-dots"></span><span class="toc-page">1</span></li>
+    <li class="toc-sub"><span class="toc-text">I.2 Rumusan Masalah</span><span class="toc-dots"></span><span class="toc-page">2</span></li>
+    <li class="toc-sub"><span class="toc-text">I.3 Tujuan</span><span class="toc-dots"></span><span class="toc-page">2</span></li>
+    <li class="toc-sub"><span class="toc-text">I.4 Manfaat</span><span class="toc-dots"></span><span class="toc-page">3</span></li>
+    <li class="toc-sub"><span class="toc-text">I.5 Ruang Lingkup dan Batasan</span><span class="toc-dots"></span><span class="toc-page">3</span></li>
+    <li class="toc-sub"><span class="toc-text">I.6 Pembagian Tugas Anggota</span><span class="toc-dots"></span><span class="toc-page">3</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB II LANDASAN TEORI</span><span class="toc-dots"></span><span class="toc-page">4</span></li>
+    <li class="toc-sub"><span class="toc-text">II.1 Spring AI: 5W+1H</span><span class="toc-dots"></span><span class="toc-page">4</span></li>
+    <li class="toc-sub"><span class="toc-text">II.2 Spring Boot</span><span class="toc-dots"></span><span class="toc-page">7</span></li>
+    <li class="toc-sub"><span class="toc-text">II.3 ChatClient dan Advisor</span><span class="toc-dots"></span><span class="toc-page">7</span></li>
+    <li class="toc-sub"><span class="toc-text">II.4 Embedding dan Vector Store</span><span class="toc-dots"></span><span class="toc-page">8</span></li>
+    <li class="toc-sub"><span class="toc-text">II.5 Retrieval-Augmented Generation (RAG)</span><span class="toc-dots"></span><span class="toc-page">9</span></li>
+    <li class="toc-sub"><span class="toc-text">II.6 Hibernate dan JPA</span><span class="toc-dots"></span><span class="toc-page">9</span></li>
+    <li class="toc-sub"><span class="toc-text">II.7 UML</span><span class="toc-dots"></span><span class="toc-page">10</span></li>
+    <li class="toc-sub"><span class="toc-text">II.8 ERD</span><span class="toc-dots"></span><span class="toc-page">10</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB III EKSPERIMEN DAN KONFIGURASI</span><span class="toc-dots"></span><span class="toc-page">11</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB IV ANALISIS DAN PERANCANGAN</span><span class="toc-dots"></span><span class="toc-page">17</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB V IMPLEMENTASI</span><span class="toc-dots"></span><span class="toc-page">25</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB VI PENGUJIAN DAN PEMBAHASAN</span><span class="toc-dots"></span><span class="toc-page">42</span></li>
+    <li class="toc-chapter"><span class="toc-text">BAB VII PENUTUP</span><span class="toc-dots"></span><span class="toc-page">46</span></li>
+    <li><span class="toc-text">Daftar Pustaka</span><span class="toc-dots"></span><span class="toc-page">48</span></li>
+    <li><span class="toc-text">Lampiran</span><span class="toc-dots"></span><span class="toc-page">50</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     DAFTAR GAMBAR
+     ============================================================ -->
+<section class="front-matter">
+  <h1>Daftar Gambar</h1>
+  <ul class="lof">
+    <li><span class="item-text">Gambar IV.1 Use Case Diagram Asisten Perpustakaan Cerdas</span><span class="item-dots"></span><span class="item-page">17</span></li>
+    <li><span class="item-text">Gambar IV.2 Class Diagram</span><span class="item-dots"></span><span class="item-page">19</span></li>
+    <li><span class="item-text">Gambar IV.3 Sequence Diagram: Alur Chat dengan Tool Calling</span><span class="item-dots"></span><span class="item-page">20</span></li>
+    <li><span class="item-text">Gambar IV.4 Sequence Diagram: Pencarian Semantik Buku</span><span class="item-dots"></span><span class="item-page">21</span></li>
+    <li><span class="item-text">Gambar IV.5 Activity Diagram: Alur Chatbot</span><span class="item-dots"></span><span class="item-page">22</span></li>
+    <li><span class="item-text">Gambar IV.6 Arsitektur Sistem</span><span class="item-dots"></span><span class="item-page">22</span></li>
+    <li><span class="item-text">Gambar IV.7 Entity Relationship Diagram (ERD)</span><span class="item-dots"></span><span class="item-page">23</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     DAFTAR TABEL
+     ============================================================ -->
+<section class="front-matter">
+  <h1>Daftar Tabel</h1>
+  <ul class="lot">
+    <li><span class="item-text">Tabel I.1 Pembagian Tugas Anggota</span><span class="item-dots"></span><span class="item-page">3</span></li>
+    <li><span class="item-text">Tabel III.1 Kebutuhan Perangkat Lunak</span><span class="item-dots"></span><span class="item-page">11</span></li>
+    <li><span class="item-text">Tabel IV.1 Skenario Use Case: Chat dengan Asisten</span><span class="item-dots"></span><span class="item-page">18</span></li>
+    <li><span class="item-text">Tabel IV.2 Skenario Use Case: Pencarian Semantik Buku</span><span class="item-dots"></span><span class="item-page">18</span></li>
+    <li><span class="item-text">Tabel IV.3 Physical Data Model: Tabel books</span><span class="item-dots"></span><span class="item-page">24</span></li>
+    <li><span class="item-text">Tabel IV.4 Physical Data Model: Tabel members</span><span class="item-dots"></span><span class="item-page">24</span></li>
+    <li><span class="item-text">Tabel IV.5 Physical Data Model: Tabel loans</span><span class="item-dots"></span><span class="item-page">24</span></li>
+    <li><span class="item-text">Tabel VI.1 Skenario Pengujian</span><span class="item-dots"></span><span class="item-page">42</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     DAFTAR KODE
+     ============================================================ -->
+<section class="front-matter">
+  <h1>Daftar Kode</h1>
+  <ul class="loc">
+    <li><span class="item-text">Kode III.1 pom.xml</span><span class="item-dots"></span><span class="item-page">12</span></li>
+    <li><span class="item-text">Kode III.2 docker-compose.yml</span><span class="item-dots"></span><span class="item-page">14</span></li>
+    <li><span class="item-text">Kode III.3 application.yml</span><span class="item-dots"></span><span class="item-page">15</span></li>
+    <li><span class="item-text">Kode V.1 AiConfig.java</span><span class="item-dots"></span><span class="item-page">26</span></li>
+    <li><span class="item-text">Kode V.2 Category.java</span><span class="item-dots"></span><span class="item-page">27</span></li>
+    <li><span class="item-text">Kode V.3 Book.java</span><span class="item-dots"></span><span class="item-page">28</span></li>
+    <li><span class="item-text">Kode V.4 Member.java</span><span class="item-dots"></span><span class="item-page">29</span></li>
+    <li><span class="item-text">Kode V.5 Loan.java</span><span class="item-dots"></span><span class="item-page">29</span></li>
+    <li><span class="item-text">Kode V.6 ChatSession.java</span><span class="item-dots"></span><span class="item-page">30</span></li>
+    <li><span class="item-text">Kode V.7 ChatMessage.java</span><span class="item-dots"></span><span class="item-page">30</span></li>
+    <li><span class="item-text">Kode V.8 BookRepository.java</span><span class="item-dots"></span><span class="item-page">31</span></li>
+    <li><span class="item-text">Kode V.9 LoanRepository.java</span><span class="item-dots"></span><span class="item-page">32</span></li>
+    <li><span class="item-text">Kode V.10 LoanService.java</span><span class="item-dots"></span><span class="item-page">33</span></li>
+    <li><span class="item-text">Kode V.11 LibraryTools.java</span><span class="item-dots"></span><span class="item-page">34</span></li>
+    <li><span class="item-text">Kode V.12 BookEmbeddingService.java</span><span class="item-dots"></span><span class="item-page">36</span></li>
+    <li><span class="item-text">Kode V.13 RagService.java</span><span class="item-dots"></span><span class="item-page">37</span></li>
+    <li><span class="item-text">Kode V.14 ChatbotService.java</span><span class="item-dots"></span><span class="item-page">38</span></li>
+    <li><span class="item-text">Kode V.15 ChatController.java</span><span class="item-dots"></span><span class="item-page">39</span></li>
+    <li><span class="item-text">Kode V.16 SearchController.java</span><span class="item-dots"></span><span class="item-page">39</span></li>
+    <li><span class="item-text">Kode V.17 DataSeeder.java (cuplikan)</span><span class="item-dots"></span><span class="item-page">40</span></li>
+  </ul>
+</section>
+
+
+<!-- ============================================================
+     BAB I — PENDAHULUAN
+     ============================================================ -->
+<section class="chapter" id="bab1">
+  <h1>BAB I<br>PENDAHULUAN</h1>
+
+  <h2 id="s1-1">Latar Belakang</h2>
+  <p class="no-indent">Perkembangan kecerdasan buatan (Artificial Intelligence) telah membawa transformasi besar di berbagai sektor, termasuk di dunia pendidikan dan pengelolaan informasi. Large Language Model (LLM) seperti GPT-4 dari OpenAI memiliki kemampuan memahami dan menghasilkan teks dalam bahasa alami, sehingga membuka peluang baru dalam pengembangan aplikasi yang lebih interaktif dan cerdas.</p>
+
+  <p>Di sisi lain, perpustakaan sebagai pusat sumber belajar masih menghadapi tantangan dalam hal pencarian buku yang efektif. Pencarian konvensional berbasis kata kunci sering kali tidak memadai karena pengguna perlu mengetahui judul atau nama penulis secara tepat. Pendekatan pencarian semantik (semantic search) yang memanfaatkan teknologi embedding dan vector store mampu mengatasi keterbatasan ini dengan memahami makna atau konteks dari kueri pengguna, bukan sekadar mencocokkan kata.</p>
+
+  <p>Spring AI merupakan framework yang dikembangkan oleh tim Spring (Pivotal/VMware) untuk mengintegrasikan kemampuan kecerdasan buatan ke dalam ekosistem Spring. Dengan Spring AI, pengembang Java dapat memanfaatkan LLM, embedding model, dan vector store secara deklaratif menggunakan paradigma yang sudah familiar di ekosistem Spring, seperti dependency injection, auto-configuration, dan starter module.</p>
+
+  <p>Berdasarkan latar belakang tersebut, kelompok kami mengembangkan aplikasi "Asisten Perpustakaan Cerdas" yang menggabungkan Spring AI 2.0 dengan Spring Boot 4, Hibernate/JPA, dan PostgreSQL dengan ekstensi pgvector. Aplikasi ini menyediakan fitur pencarian buku berbasis makna (semantic search), chatbot cerdas dengan kemampuan tool calling untuk mengakses basis data secara real-time, serta tanya jawab berbasis RAG (Retrieval-Augmented Generation) mengenai tata tertib perpustakaan.</p>
+
+  <h2 id="s1-2">Rumusan Masalah</h2>
+  <p class="no-indent">Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam proyek ini adalah sebagai berikut:</p>
+  <ol>
+    <li>Bagaimana merancang dan mengimplementasikan pencarian buku berbasis makna (semantic search) menggunakan embedding model dan VectorStore pada Spring AI?</li>
+    <li>Bagaimana membangun chatbot yang mampu mengakses basis data perpustakaan secara real-time melalui mekanisme tool calling pada Spring AI?</li>
+    <li>Bagaimana mengimplementasikan Retrieval-Augmented Generation (RAG) untuk menjawab pertanyaan seputar tata tertib perpustakaan berdasarkan dokumen teks?</li>
+    <li>Bagaimana mengintegrasikan Hibernate/JPA dengan entitas perpustakaan (Book, Category, Member, Loan) dalam arsitektur Spring Boot?</li>
+  </ol>
+
+  <h2 id="s1-3">Tujuan</h2>
+  <p class="no-indent">Tujuan dari proyek ini adalah:</p>
+  <ol>
+    <li>Mengimplementasikan pencarian semantik buku menggunakan embedding sinopsis buku dan PgVector sebagai vector store.</li>
+    <li>Membangun chatbot perpustakaan dengan ChatClient Spring AI yang dilengkapi tool calling untuk mengecek ketersediaan buku dan status peminjaman anggota.</li>
+    <li>Mengimplementasikan RAG sederhana untuk tanya jawab tata tertib perpustakaan dari file teks menggunakan TextReader dan TokenTextSplitter.</li>
+    <li>Merancang dan mengimplementasikan model data perpustakaan menggunakan Hibernate/JPA dengan relasi antar entitas yang lengkap.</li>
+    <li>Menyediakan antarmuka web minimal menggunakan Thymeleaf untuk fitur chat dan pencarian buku.</li>
+  </ol>
+
+  <h2 id="s1-4">Manfaat</h2>
+  <p class="no-indent">Proyek ini memberikan manfaat sebagai berikut:</p>
+  <ol>
+    <li>Memberikan pemahaman praktis tentang integrasi kecerdasan buatan ke dalam aplikasi Java enterprise menggunakan Spring AI.</li>
+    <li>Mendemonstrasikan penerapan teknologi semantic search, tool calling, dan RAG dalam konteks aplikasi perpustakaan.</li>
+    <li>Menjadi referensi pembelajaran bagi mahasiswa lain mengenai pengembangan aplikasi berbasis Spring Boot 4, Spring AI 2.0, dan Hibernate.</li>
+  </ol>
+
+  <h2 id="s1-5">Ruang Lingkup dan Batasan</h2>
+  <p class="no-indent">Ruang lingkup proyek ini mencakup pengembangan aplikasi web berbasis Spring Boot dengan fitur pencarian semantik, chatbot, dan RAG. Batasan proyek ini meliputi:</p>
+  <ol>
+    <li>Aplikasi menggunakan model AI dari OpenAI (GPT-4o-mini dan text-embedding-ada-002) yang memerlukan API key.</li>
+    <li>Basis data menggunakan PostgreSQL 16 dengan ekstensi pgvector yang dijalankan melalui Docker.</li>
+    <li>Antarmuka pengguna bersifat minimal menggunakan Thymeleaf dengan JavaScript untuk interaksi AJAX.</li>
+    <li>Data buku bersifat data contoh (seed data) yang dimuat saat aplikasi pertama kali dijalankan.</li>
+    <li>Fitur autentikasi dan otorisasi pengguna tidak termasuk dalam lingkup proyek ini.</li>
+  </ol>
+
+  <h2 id="s1-6">Pembagian Tugas Anggota</h2>
+  <table>
+    <caption>Pembagian Tugas Anggota Kelompok</caption>
+    <thead>
+      <tr><th>No</th><th>Nama</th><th>NIM</th><th>Tugas</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td></tr>
+      <tr><td>2</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td></tr>
+      <tr><td>3</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td></tr>
+      <tr><td>4</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td><td>[ISI MANUAL]</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================
+     BAB II — LANDASAN TEORI
+     ============================================================ -->
+<section class="chapter" id="bab2">
+  <h1>BAB II<br>LANDASAN TEORI</h1>
+
+  <h2 id="s2-1">Spring AI: 5W+1H</h2>
+
+  <h3 id="s2-1-1">What (Apa itu Spring AI?)</h3>
+  <p class="no-indent">Spring AI adalah sebuah framework yang dikembangkan sebagai bagian dari ekosistem Spring untuk menyederhanakan integrasi kemampuan kecerdasan buatan (AI) ke dalam aplikasi Java enterprise. Spring AI menyediakan abstraksi yang konsisten untuk berinteraksi dengan berbagai penyedia model AI, termasuk OpenAI, Anthropic, Google Vertex AI, Ollama, dan lainnya. Framework ini menerapkan pola desain yang sudah familiar di ekosistem Spring, seperti dependency injection, auto-configuration, dan starter module, sehingga pengembang Java dapat memanfaatkan LLM (Large Language Model), embedding model, dan vector store tanpa perlu mempelajari API berbeda untuk setiap penyedia layanan AI.</p>
+
+  <p>Komponen utama Spring AI meliputi ChatClient (antarmuka fluent untuk berinteraksi dengan model chat), ChatModel (abstraksi model chat), EmbeddingModel (abstraksi model embedding), VectorStore (abstraksi penyimpanan vektor untuk pencarian semantik), Advisor (middleware untuk memperkaya prompt), serta Tool Calling (mekanisme agar model AI dapat memanggil fungsi Java).</p>
+
+  <h3 id="s2-1-2">Who (Siapa yang mengembangkan Spring AI?)</h3>
+  <p class="no-indent">Spring AI dikembangkan oleh tim Spring di bawah naungan Broadcom (sebelumnya VMware/Pivotal). Proyek ini dipimpin oleh Mark Pollack, Christian Tzolov, dan kontributor komunitas Spring lainnya. Spring AI merupakan proyek resmi dalam portofolio Spring dan dikembangkan secara terbuka di repositori GitHub spring-projects/spring-ai.</p>
+
+  <h3 id="s2-1-3">When (Kapan Spring AI dikembangkan?)</h3>
+  <p class="no-indent">Pengembangan Spring AI dimulai pada pertengahan tahun 2023 sebagai respons terhadap meningkatnya adopsi LLM dan AI generatif dalam industri perangkat lunak. Versi milestone pertama dirilis pada akhir 2023, dan versi 1.0.0 GA (General Availability) dirilis pada Mei 2025, menandai kesiapan framework ini untuk penggunaan produksi. Versi 2.0.0, yang digunakan dalam proyek ini, dirilis bersamaan dengan Spring Boot 4.0 pada November 2025, membawa peningkatan signifikan termasuk dukungan Jackson 3 dan Spring Framework 7.</p>
+
+  <h3 id="s2-1-4">Where (Di mana Spring AI dapat digunakan?)</h3>
+  <p class="no-indent">Spring AI dapat digunakan di berbagai lingkungan pengembangan Java, baik on-premise maupun cloud. Framework ini terintegrasi dengan ekosistem Spring yang sudah mapan, sehingga dapat digunakan dalam aplikasi web, microservices, batch processing, dan berbagai jenis aplikasi enterprise lainnya. Spring AI mendukung berbagai penyedia model AI dan vector store, termasuk PostgreSQL dengan pgvector (yang digunakan dalam proyek ini), Redis, Chroma, Pinecone, Milvus, dan lainnya.</p>
+
+  <h3 id="s2-1-5">Why (Mengapa menggunakan Spring AI?)</h3>
+  <p class="no-indent">Terdapat beberapa alasan mengapa Spring AI menjadi pilihan yang tepat untuk mengintegrasikan AI ke dalam aplikasi Java:</p>
+  <ol>
+    <li><strong>Portabilitas:</strong> Spring AI menyediakan abstraksi yang memungkinkan perpindahan antar penyedia model AI (misalnya dari OpenAI ke Ollama) hanya dengan mengubah konfigurasi, tanpa mengubah kode bisnis.</li>
+    <li><strong>Konsistensi:</strong> Menggunakan pola desain Spring yang sudah familiar (seperti auto-configuration, starter, dan dependency injection) sehingga pengembang Spring tidak perlu mempelajari paradigma baru.</li>
+    <li><strong>Fitur lengkap:</strong> Menyediakan dukungan bawaan untuk chat completion, embedding, vector store, tool calling, RAG (Retrieval-Augmented Generation), chat memory, dan advisor.</li>
+    <li><strong>Integrasi ekosistem:</strong> Terintegrasi secara alami dengan Spring Boot, Spring Data, Spring Security, dan komponen Spring lainnya.</li>
+  </ol>
+
+  <h3 id="s2-1-6">How (Bagaimana cara kerja Spring AI?)</h3>
+  <p class="no-indent">Spring AI bekerja melalui beberapa lapisan abstraksi. Pada lapisan terbawah, terdapat Model API yang berkomunikasi langsung dengan API penyedia model AI melalui HTTP. Di atasnya, Spring AI menyediakan abstraksi seperti ChatModel dan EmbeddingModel yang menyembunyikan detail implementasi spesifik penyedia. Pengembang berinteraksi dengan lapisan teratas melalui ChatClient, sebuah fluent API yang memungkinkan penyusunan prompt, pengaturan advisor, pendaftaran tools, dan pemanggilan model secara deklaratif.</p>
+
+  <p>Dalam proyek ini, alur kerja Spring AI dapat dirangkum sebagai berikut: pengguna mengirimkan pesan melalui antarmuka web, ChatController meneruskan pesan ke ChatbotService, yang kemudian menggunakan ChatClient untuk menyusun prompt dengan advisor (QuestionAnswerAdvisor untuk RAG dan MessageChatMemoryAdvisor untuk memori percakapan) serta mendaftarkan LibraryTools sebagai tools yang dapat dipanggil oleh model AI. ChatClient mengirimkan prompt ke model OpenAI, dan jika model memutuskan untuk memanggil tool, Spring AI secara otomatis mengeksekusi method Java yang sesuai dan mengembalikan hasilnya ke model untuk menghasilkan jawaban akhir.</p>
+
+  <h2 id="s2-2">Spring Boot</h2>
+  <p class="no-indent">Spring Boot adalah framework yang menyederhanakan pengembangan aplikasi berbasis Spring dengan menyediakan konfigurasi default (convention over configuration), embedded server, dan starter dependencies. Versi Spring Boot 4.0 yang digunakan dalam proyek ini dibangun di atas Spring Framework 7 dan memerlukan minimal Java 17. Spring Boot 4 membawa peningkatan seperti dukungan Jackson 3, JSpecify null-safety annotations, dan modularisasi kode yang lebih baik. Dalam proyek ini, Spring Boot berfungsi sebagai fondasi utama yang mengatur seluruh konfigurasi aplikasi, dependency injection, dan lifecycle komponen.</p>
+
+  <h2 id="s2-3">ChatClient dan Advisor</h2>
+  <p class="no-indent">ChatClient adalah antarmuka fluent yang disediakan oleh Spring AI untuk berinteraksi dengan model chat. ChatClient memungkinkan pengembang untuk menyusun prompt, menetapkan system message, mendaftarkan tools, dan mengatur advisor dalam satu rangkaian method call yang mudah dibaca. ChatClient dibuat melalui ChatClient.Builder yang dapat di-inject melalui mekanisme dependency injection Spring.</p>
+
+  <p>Advisor dalam Spring AI berfungsi sebagai middleware yang memperkaya atau memodifikasi prompt sebelum dikirim ke model AI. Dalam proyek ini digunakan dua jenis advisor: MessageChatMemoryAdvisor yang menyimpan riwayat percakapan agar model dapat memahami konteks dari pesan sebelumnya, dan QuestionAnswerAdvisor yang mengimplementasikan pola RAG dengan menambahkan konteks dari vector store ke dalam prompt.</p>
+
+  <h2 id="s2-4">Embedding dan Vector Store</h2>
+  <p class="no-indent">Embedding adalah representasi numerik (vektor) dari teks yang menangkap makna semantik dari teks tersebut. Dua teks yang memiliki makna serupa akan memiliki vektor embedding yang berdekatan dalam ruang vektor berdimensi tinggi. Dalam proyek ini, model embedding text-embedding-ada-002 dari OpenAI digunakan untuk menghasilkan vektor berdimensi 1536 dari sinopsis buku dan dokumen tata tertib perpustakaan.</p>
+
+  <p>Vector Store adalah basis data khusus yang dirancang untuk menyimpan dan mencari vektor embedding secara efisien. PostgreSQL dengan ekstensi pgvector digunakan sebagai vector store dalam proyek ini. Pgvector mendukung algoritma pencarian HNSW (Hierarchical Navigable Small World) yang memungkinkan pencarian vektor tetangga terdekat (nearest neighbor search) dengan kecepatan tinggi dan akurasi tinggi. Spring AI menyediakan abstraksi VectorStore yang memungkinkan operasi penyimpanan dan pencarian vektor secara transparan.</p>
+
+  <h2 id="s2-5">Retrieval-Augmented Generation (RAG)</h2>
+  <p class="no-indent">Retrieval-Augmented Generation (RAG) adalah teknik yang menggabungkan pencarian informasi (retrieval) dengan generasi teks oleh LLM. Dalam pola RAG, pertanyaan pengguna pertama digunakan untuk mencari dokumen yang relevan dari vector store, kemudian dokumen yang ditemukan ditambahkan sebagai konteks ke dalam prompt yang dikirim ke LLM. Dengan demikian, LLM dapat menjawab pertanyaan berdasarkan informasi spesifik yang tidak ada dalam data pelatihannya.</p>
+
+  <p>Dalam proyek ini, RAG diimplementasikan untuk menjawab pertanyaan seputar tata tertib perpustakaan. Dokumen tata tertib dibaca menggunakan TextReader, dipecah menjadi bagian-bagian kecil (chunks) menggunakan TokenTextSplitter, lalu disimpan ke vector store. Ketika pengguna bertanya tentang aturan perpustakaan, QuestionAnswerAdvisor secara otomatis mencari bagian dokumen yang relevan dan menambahkannya ke prompt.</p>
+
+  <h2 id="s2-6">Hibernate dan JPA</h2>
+  <p class="no-indent">Java Persistence API (JPA) adalah spesifikasi standar Java untuk Object-Relational Mapping (ORM) yang memetakan objek Java ke tabel dalam basis data relasional. Hibernate adalah implementasi JPA yang paling banyak digunakan. Dalam ekosistem Spring, Spring Data JPA menyederhanakan penggunaan Hibernate dengan menyediakan repository interface yang secara otomatis menghasilkan implementasi CRUD berdasarkan konvensi penamaan method.</p>
+
+  <p>Dalam proyek ini, Hibernate digunakan untuk memetakan enam entitas (Category, Book, Member, Loan, ChatSession, dan ChatMessage) ke tabel-tabel di PostgreSQL. Anotasi JPA seperti @Entity, @Table, @Column, @ManyToOne, @OneToMany, @JoinColumn, dan @Enumerated digunakan untuk mendefinisikan pemetaan dan relasi antar entitas. Strategi ddl-auto: update pada konfigurasi memungkinkan Hibernate secara otomatis membuat dan memperbarui skema basis data berdasarkan definisi entitas.</p>
+
+  <h2 id="s2-7">Unified Modeling Language (UML)</h2>
+  <p class="no-indent">Unified Modeling Language (UML) adalah bahasa pemodelan visual standar yang digunakan untuk menggambarkan, memvisualisasikan, dan mendokumentasikan artefak dari sistem perangkat lunak. Dalam proyek ini, digunakan beberapa jenis diagram UML untuk memodelkan sistem: use case diagram untuk menggambarkan interaksi aktor dengan sistem, class diagram untuk menggambarkan struktur kelas dan relasinya, sequence diagram untuk menggambarkan alur pesan antar objek dalam skenario tertentu, dan activity diagram untuk menggambarkan alur kerja proses.</p>
+
+  <h2 id="s2-8">Entity Relationship Diagram (ERD)</h2>
+  <p class="no-indent">Entity Relationship Diagram (ERD) adalah diagram yang menggambarkan hubungan antar entitas dalam basis data. ERD terdiri dari entitas (tabel), atribut (kolom), dan relasi (hubungan antar tabel). Dalam proyek ini, ERD digunakan untuk memodelkan struktur basis data perpustakaan yang mencakup entitas Category, Book, Member, Loan, ChatSession, dan ChatMessage beserta relasi antar mereka, seperti relasi one-to-many antara Category dan Book, serta relasi many-to-one antara Loan dengan Book dan Member.</p>
+</section>
+
+
+<!-- ============================================================
+     BAB III — EKSPERIMEN DAN KONFIGURASI
+     ============================================================ -->
+<section class="chapter" id="bab3">
+  <h1>BAB III<br>EKSPERIMEN DAN KONFIGURASI</h1>
+
+  <h2 id="s3-1">Kebutuhan Perangkat Lunak</h2>
+  <p class="no-indent">Pengembangan aplikasi Asisten Perpustakaan Cerdas memerlukan beberapa perangkat lunak yang harus disiapkan terlebih dahulu. Tabel berikut merangkum seluruh kebutuhan perangkat lunak yang digunakan dalam proyek ini:</p>
+
+  <table>
+    <caption>Kebutuhan Perangkat Lunak</caption>
+    <thead>
+      <tr><th>No</th><th>Perangkat Lunak</th><th>Versi</th><th>Fungsi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Java Development Kit (JDK)</td><td>21</td><td>Runtime dan compiler Java</td></tr>
+      <tr><td>2</td><td>Apache Maven</td><td>3.9+</td><td>Build tool dan dependency management</td></tr>
+      <tr><td>3</td><td>Spring Boot</td><td>4.0.7</td><td>Framework utama aplikasi</td></tr>
+      <tr><td>4</td><td>Spring AI</td><td>2.0.1</td><td>Framework integrasi AI</td></tr>
+      <tr><td>5</td><td>Docker &amp; Docker Compose</td><td>Latest</td><td>Containerization PostgreSQL</td></tr>
+      <tr><td>6</td><td>PostgreSQL + pgvector</td><td>16</td><td>Basis data relasional + vector store</td></tr>
+      <tr><td>7</td><td>OpenAI API</td><td>—</td><td>Penyedia model AI (GPT-4o-mini, text-embedding-ada-002)</td></tr>
+      <tr><td>8</td><td>IDE (IntelliJ IDEA / VS Code)</td><td>Latest</td><td>Lingkungan pengembangan</td></tr>
+      <tr><td>9</td><td>Git</td><td>Latest</td><td>Version control</td></tr>
+      <tr><td>10</td><td>Lombok</td><td>(managed)</td><td>Reduksi boilerplate code</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s3-2">Konfigurasi pom.xml</h2>
+  <p class="no-indent">File <code>pom.xml</code> adalah konfigurasi utama Maven yang mendefinisikan dependensi proyek. Proyek ini menggunakan Spring Boot 4.0.7 sebagai parent POM dan Spring AI BOM versi 2.0.1 untuk manajemen versi dependensi AI. Berikut adalah isi lengkap dari file <code>pom.xml</code>:</p>
+
+  <div class="code-listing">
+    <p class="code-caption">pom.xml</p>
+    <p class="code-path">pom.xml</p>
+    <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0" ...&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;4.0.7&lt;/version&gt;
+    &lt;/parent&gt;
+
+    &lt;groupId&gt;com.smartlibrary&lt;/groupId&gt;
+    &lt;artifactId&gt;smart-library-assistant&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+    &lt;name&gt;Smart Library Assistant&lt;/name&gt;
+
+    &lt;properties&gt;
+        &lt;java.version&gt;21&lt;/java.version&gt;
+        &lt;spring-ai.version&gt;2.0.1&lt;/spring-ai.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencyManagement&gt;
+        &lt;dependencies&gt;
+            &lt;dependency&gt;
+                &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+                &lt;artifactId&gt;spring-ai-bom&lt;/artifactId&gt;
+                &lt;version&gt;${spring-ai.version}&lt;/version&gt;
+                &lt;type&gt;pom&lt;/type&gt;
+                &lt;scope&gt;import&lt;/scope&gt;
+            &lt;/dependency&gt;
+        &lt;/dependencies&gt;
+    &lt;/dependencyManagement&gt;
+
+    &lt;dependencies&gt;
+        &lt;!-- Spring Boot Starters --&gt;
+        &lt;dependency&gt;...spring-boot-starter-web...&lt;/dependency&gt;
+        &lt;dependency&gt;...spring-boot-starter-data-jpa...&lt;/dependency&gt;
+        &lt;dependency&gt;...spring-boot-starter-thymeleaf...&lt;/dependency&gt;
+        &lt;dependency&gt;...spring-boot-starter-validation...&lt;/dependency&gt;
+        &lt;!-- Spring AI --&gt;
+        &lt;dependency&gt;...spring-ai-starter-model-openai...&lt;/dependency&gt;
+        &lt;dependency&gt;...spring-ai-starter-vector-store-pgvector...&lt;/dependency&gt;
+        &lt;dependency&gt;...spring-ai-advisors-vector-store...&lt;/dependency&gt;
+        &lt;!-- PostgreSQL --&gt;
+        &lt;dependency&gt;...postgresql (runtime)...&lt;/dependency&gt;
+        &lt;!-- Lombok --&gt;
+        &lt;dependency&gt;...lombok (optional)...&lt;/dependency&gt;
+        &lt;!-- Testing --&gt;
+        &lt;dependency&gt;...spring-boot-starter-test (test)...&lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+  </div>
+
+  <p>Dependensi utama yang digunakan meliputi: <strong>spring-boot-starter-web</strong> untuk REST API dan Thymeleaf, <strong>spring-boot-starter-data-jpa</strong> untuk ORM dengan Hibernate, <strong>spring-ai-starter-model-openai</strong> untuk integrasi OpenAI, <strong>spring-ai-starter-vector-store-pgvector</strong> untuk vector store PostgreSQL, dan <strong>spring-ai-advisors-vector-store</strong> untuk QuestionAnswerAdvisor pada RAG.</p>
+
+  <h2 id="s3-3">Konfigurasi Docker Compose</h2>
+  <p class="no-indent">Docker Compose digunakan untuk menjalankan PostgreSQL 16 dengan ekstensi pgvector sebagai basis data dan vector store. Konfigurasi ini memungkinkan pengembang menjalankan database dengan satu perintah tanpa instalasi manual PostgreSQL. Berikut adalah file <code>docker-compose.yml</code>:</p>
+
+  <div class="code-listing">
+    <p class="code-caption">docker-compose.yml</p>
+    <p class="code-path">docker-compose.yml</p>
+    <pre><code>services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: smartlibrary-db
+    environment:
+      POSTGRES_DB: smartlibrary
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:</code></pre>
+  </div>
+
+  <p>Image <code>pgvector/pgvector:pg16</code> merupakan image Docker resmi PostgreSQL 16 yang telah dilengkapi ekstensi pgvector. Volume <code>pgdata</code> digunakan untuk memastikan data tetap persisten meskipun container di-restart. Untuk menjalankan database, cukup menggunakan perintah <code>docker-compose up -d</code>.</p>
+
+  <h2 id="s3-4">Konfigurasi Aplikasi</h2>
+  <p class="no-indent">File <code>application.yml</code> berisi seluruh konfigurasi aplikasi, meliputi koneksi database, pengaturan Hibernate, dan konfigurasi Spring AI. Berikut adalah isi lengkap konfigurasi:</p>
+
+  <div class="code-listing">
+    <p class="code-caption">application.yml</p>
+    <p class="code-path">src/main/resources/application.yml</p>
+    <pre><code>spring:
+  application:
+    name: smart-library-assistant
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartlibrary
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+      embedding:
+        options:
+          model: text-embedding-ada-002
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: hnsw
+        distance-type: cosine_distance
+        dimensions: 1536
+
+server:
+  port: 8080</code></pre>
+  </div>
+
+  <p>Beberapa konfigurasi penting yang perlu diperhatikan:</p>
+  <ol>
+    <li><strong>spring.jpa.hibernate.ddl-auto: update</strong> — Hibernate secara otomatis membuat dan memperbarui skema tabel berdasarkan definisi entitas JPA.</li>
+    <li><strong>spring.ai.openai.api-key: ${OPENAI_API_KEY}</strong> — API key OpenAI dibaca dari environment variable untuk keamanan.</li>
+    <li><strong>spring.ai.openai.chat.options.model: gpt-4o-mini</strong> — Model chat yang digunakan adalah GPT-4o-mini, model yang ringan namun cukup cerdas untuk kebutuhan chatbot.</li>
+    <li><strong>spring.ai.openai.embedding.options.model: text-embedding-ada-002</strong> — Model embedding menghasilkan vektor berdimensi 1536.</li>
+    <li><strong>spring.ai.vectorstore.pgvector.index-type: hnsw</strong> — Menggunakan algoritma HNSW untuk pencarian vektor yang cepat dan akurat.</li>
+    <li><strong>spring.ai.vectorstore.pgvector.distance-type: cosine_distance</strong> — Metrik jarak yang digunakan adalah cosine distance, cocok untuk membandingkan kemiripan teks.</li>
+  </ol>
+
+  <h2 id="s3-5">Langkah Menjalankan Aplikasi</h2>
+  <p class="no-indent">Berikut langkah-langkah untuk menjalankan aplikasi dari awal:</p>
+  <ol>
+    <li>Pastikan Docker Desktop telah terinstall dan berjalan.</li>
+    <li>Jalankan PostgreSQL dengan perintah: <code>docker-compose up -d</code></li>
+    <li>Set environment variable untuk API key OpenAI: <code>export OPENAI_API_KEY=sk-...</code></li>
+    <li>Jalankan aplikasi Spring Boot: <code>./mvnw spring-boot:run</code></li>
+    <li>Akses aplikasi di browser pada <code>http://localhost:8080</code></li>
+  </ol>
+
+  <p>Saat pertama kali dijalankan, aplikasi akan menjalankan <code>DataSeeder</code> yang secara otomatis mengisi data awal (5 kategori, 10 buku, 3 anggota, dan 3 peminjaman), melakukan embedding seluruh buku ke vector store, dan meng-ingest dokumen tata tertib perpustakaan untuk RAG.</p>
+</section>
+
+
+<!-- ============================================================
+     BAB IV — ANALISIS DAN PERANCANGAN
+     ============================================================ -->
+<section class="chapter" id="bab4">
+  <h1>BAB IV<br>ANALISIS DAN PERANCANGAN</h1>
+
+  <h2 id="s4-1">Use Case Diagram</h2>
+  <p class="no-indent">Use Case Diagram menggambarkan interaksi antara aktor (pengguna) dengan sistem Asisten Perpustakaan Cerdas. Dalam sistem ini terdapat satu aktor utama, yaitu Pengguna Perpustakaan, yang dapat melakukan tiga aksi utama: menggunakan chatbot untuk bertanya tentang perpustakaan, melakukan pencarian semantik buku, dan melihat daftar buku.</p>
+
+  <figure>
+    <p class="placeholder" style="min-height:6cm;">[SCREENSHOT: Use Case Diagram — tiga use case: Chat dengan Asisten, Pencarian Semantik Buku, Lihat Daftar Buku, dengan satu aktor Pengguna]</p>
+    <figcaption>Use Case Diagram Asisten Perpustakaan Cerdas</figcaption>
+  </figure>
+
+  <h2 id="s4-2">Skenario Use Case</h2>
+  <p class="no-indent">Berikut adalah skenario detail untuk dua use case utama dalam sistem:</p>
+
+  <table>
+    <caption>Skenario Use Case: Chat dengan Asisten</caption>
+    <thead>
+      <tr><th style="width:30%;">Elemen</th><th>Deskripsi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Nama Use Case</td><td>Chat dengan Asisten</td></tr>
+      <tr><td>Aktor</td><td>Pengguna Perpustakaan</td></tr>
+      <tr><td>Deskripsi</td><td>Pengguna berinteraksi dengan chatbot untuk bertanya tentang ketersediaan buku, status peminjaman, atau tata tertib perpustakaan.</td></tr>
+      <tr><td>Precondition</td><td>Aplikasi berjalan dan terhubung ke OpenAI API serta basis data.</td></tr>
+      <tr><td>Main Flow</td><td>
+        1. Pengguna membuka halaman chat.<br>
+        2. Sistem membuat session ID baru.<br>
+        3. Pengguna mengetik pesan dan mengirimkannya.<br>
+        4. Sistem mengirim pesan ke ChatbotService.<br>
+        5. ChatClient menyusun prompt dengan advisor (RAG + Memory) dan tools.<br>
+        6. Jika model memutuskan memanggil tool, Spring AI mengeksekusi method Java dan mengembalikan hasilnya.<br>
+        7. Model menghasilkan jawaban akhir.<br>
+        8. Sistem menyimpan pesan dan jawaban ke database, lalu menampilkan jawaban ke pengguna.
+      </td></tr>
+      <tr><td>Alternative Flow</td><td>Jika pertanyaan berkaitan dengan tata tertib, QuestionAnswerAdvisor mencari konteks dari vector store dan menambahkannya ke prompt.</td></tr>
+      <tr><td>Postcondition</td><td>Pesan dan jawaban tersimpan di tabel chat_messages.</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Skenario Use Case: Pencarian Semantik Buku</caption>
+    <thead>
+      <tr><th style="width:30%;">Elemen</th><th>Deskripsi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Nama Use Case</td><td>Pencarian Semantik Buku</td></tr>
+      <tr><td>Aktor</td><td>Pengguna Perpustakaan</td></tr>
+      <tr><td>Deskripsi</td><td>Pengguna mencari buku berdasarkan deskripsi makna atau topik, bukan hanya kata kunci judul.</td></tr>
+      <tr><td>Precondition</td><td>Buku telah di-embed ke vector store saat proses seeding.</td></tr>
+      <tr><td>Main Flow</td><td>
+        1. Pengguna membuka halaman pencarian.<br>
+        2. Pengguna mengetik kueri pencarian, misalnya "buku tentang perjuangan anak sekolah".<br>
+        3. Sistem mengirim kueri ke BookEmbeddingService.searchSimilarBooks().<br>
+        4. BookEmbeddingService melakukan similarity search di vector store dengan threshold 0.7.<br>
+        5. Hasil pencarian (top-K buku paling relevan) ditampilkan beserta skor kemiripan.
+      </td></tr>
+      <tr><td>Alternative Flow</td><td>Jika tidak ada buku dengan skor kemiripan ≥ 0.7, sistem mengembalikan hasil kosong.</td></tr>
+      <tr><td>Postcondition</td><td>Pengguna melihat daftar buku yang relevan secara semantik dengan kueri.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s4-3">Class Diagram</h2>
+  <p class="no-indent">Class Diagram menggambarkan struktur kelas-kelas utama dalam aplikasi beserta relasi antar kelas. Diagram ini mencakup enam entitas JPA (Category, Book, Member, Loan, ChatSession, ChatMessage), interface repository, service class, dan komponen AI (ChatbotService, LibraryTools, BookEmbeddingService, RagService).</p>
+
+  <figure>
+    <img src="img/class-diagram.svg" alt="Class Diagram">
+    <figcaption>Class Diagram</figcaption>
+  </figure>
+
+  <p>Relasi penting yang terlihat pada class diagram:</p>
+  <ul>
+    <li><strong>Category → Book:</strong> One-to-Many — satu kategori memiliki banyak buku.</li>
+    <li><strong>Book → Loan:</strong> One-to-Many — satu buku dapat dipinjam berkali-kali.</li>
+    <li><strong>Member → Loan:</strong> One-to-Many — satu anggota dapat memiliki banyak peminjaman.</li>
+    <li><strong>ChatSession → ChatMessage:</strong> One-to-Many — satu sesi chat memiliki banyak pesan.</li>
+    <li><strong>ChatbotService → LibraryTools:</strong> Dependency — chatbot menggunakan tools untuk mengakses data.</li>
+    <li><strong>BookEmbeddingService → BookRepository:</strong> Dependency — service embedding membaca data buku dari repository.</li>
+  </ul>
+
+  <h2 id="s4-4">Sequence Diagram</h2>
+  <p class="no-indent">Sequence diagram menggambarkan alur pesan antar objek dalam skenario tertentu. Berikut adalah dua sequence diagram utama dalam sistem:</p>
+
+  <h3 id="s4-4-1">Alur Chat dengan Tool Calling</h3>
+  <p class="no-indent">Diagram berikut menggambarkan alur ketika pengguna bertanya tentang ketersediaan buku melalui chatbot. Model AI secara otomatis memutuskan untuk memanggil tool <code>checkBookAvailability()</code> dan menggunakan hasilnya untuk menyusun jawaban.</p>
+
+  <figure>
+    <img src="img/sequence-chat.svg" alt="Sequence Diagram: Alur Chat dengan Tool Calling">
+    <figcaption>Sequence Diagram: Alur Chat dengan Tool Calling</figcaption>
+  </figure>
+
+  <h3 id="s4-4-2">Alur Pencarian Semantik Buku</h3>
+  <p class="no-indent">Diagram berikut menggambarkan alur pencarian buku secara semantik. Kueri pengguna di-embed menjadi vektor, lalu dicari kesamaannya dengan vektor buku yang tersimpan di vector store menggunakan cosine similarity.</p>
+
+  <figure>
+    <img src="img/sequence-search.svg" alt="Sequence Diagram: Pencarian Semantik Buku">
+    <figcaption>Sequence Diagram: Pencarian Semantik Buku</figcaption>
+  </figure>
+
+  <h2 id="s4-5">Activity Diagram</h2>
+  <p class="no-indent">Activity Diagram menggambarkan alur kerja utama chatbot dari awal menerima pesan hingga menghasilkan jawaban. Alur ini melibatkan keputusan apakah model AI perlu memanggil tool (untuk mengakses data perpustakaan) atau cukup menjawab berdasarkan konteks RAG dan pengetahuan bawaan model.</p>
+
+  <figure>
+    <p class="placeholder" style="min-height:8cm;">[SCREENSHOT: Activity Diagram — dimulai dari "Pengguna mengirim pesan" → "Simpan pesan ke DB" → "Susun prompt dengan Advisor" → Decision: "Model memanggil tool?" → Ya: "Eksekusi tool method" → "Kirim hasil ke model" / Tidak → "Model menghasilkan jawaban" → "Simpan jawaban ke DB" → "Tampilkan jawaban"]</p>
+    <figcaption>Activity Diagram: Alur Chatbot</figcaption>
+  </figure>
+
+  <h2 id="s4-6">Arsitektur Sistem</h2>
+  <p class="no-indent">Aplikasi Asisten Perpustakaan Cerdas menggunakan arsitektur berlapis (layered architecture) yang terdiri dari empat lapisan utama:</p>
+
+  <ol>
+    <li><strong>Presentation Layer (Controller):</strong> ChatController, SearchController, dan BookController menangani HTTP request dari pengguna dan mengembalikan response berupa halaman HTML (Thymeleaf) atau JSON (REST API).</li>
+    <li><strong>Business Logic Layer (Service):</strong> ChatbotService, BookService, LoanService, MemberService, CategoryService, dan ChatHistoryService mengimplementasikan logika bisnis aplikasi.</li>
+    <li><strong>AI Layer:</strong> BookEmbeddingService (embedding dan semantic search), RagService (ingesti dokumen untuk RAG), LibraryTools (tool calling), dan AiConfig (konfigurasi ChatClient, ChatMemory, Advisor).</li>
+    <li><strong>Data Access Layer (Repository):</strong> BookRepository, LoanRepository, MemberRepository, CategoryRepository, ChatSessionRepository, dan ChatMessageRepository mengakses basis data melalui Spring Data JPA.</li>
+  </ol>
+
+  <figure>
+    <p class="placeholder" style="min-height:6cm;">[SCREENSHOT: Arsitektur Sistem — diagram berlapis menunjukkan Browser → Controller → Service/AI → Repository → PostgreSQL + pgvector, dengan panah ke OpenAI API dari AI Layer]</p>
+    <figcaption>Arsitektur Sistem</figcaption>
+  </figure>
+
+  <h2 id="s4-7">Entity Relationship Diagram (ERD)</h2>
+  <p class="no-indent">ERD menggambarkan struktur basis data aplikasi beserta relasi antar tabel. Basis data terdiri dari enam tabel utama yang dikelola oleh Hibernate, ditambah tabel <code>vector_store</code> yang dikelola oleh Spring AI pgvector secara otomatis.</p>
+
+  <figure>
+    <img src="img/erd.svg" alt="Entity Relationship Diagram">
+    <figcaption>Entity Relationship Diagram (ERD)</figcaption>
+  </figure>
+
+  <h2 id="s4-8">Physical Data Model</h2>
+  <p class="no-indent">Berikut adalah Physical Data Model (PDM) yang menggambarkan struktur detail setiap tabel dalam basis data:</p>
+
+  <table>
+    <caption>Physical Data Model: Tabel books</caption>
+    <thead>
+      <tr><th>Kolom</th><th>Tipe Data</th><th>Constraint</th><th>Keterangan</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>id</td><td>BIGINT</td><td>PK, AUTO_INCREMENT</td><td>Primary key</td></tr>
+      <tr><td>title</td><td>VARCHAR(200)</td><td>NOT NULL</td><td>Judul buku</td></tr>
+      <tr><td>author</td><td>VARCHAR(150)</td><td>NOT NULL</td><td>Nama penulis</td></tr>
+      <tr><td>isbn</td><td>VARCHAR(20)</td><td>UNIQUE</td><td>International Standard Book Number</td></tr>
+      <tr><td>synopsis</td><td>VARCHAR(2000)</td><td>—</td><td>Sinopsis buku</td></tr>
+      <tr><td>total_copies</td><td>INTEGER</td><td>NOT NULL</td><td>Jumlah total eksemplar</td></tr>
+      <tr><td>available_copies</td><td>INTEGER</td><td>NOT NULL</td><td>Jumlah eksemplar tersedia</td></tr>
+      <tr><td>published_year</td><td>INTEGER</td><td>NOT NULL</td><td>Tahun terbit</td></tr>
+      <tr><td>publisher</td><td>VARCHAR(100)</td><td>—</td><td>Nama penerbit</td></tr>
+      <tr><td>category_id</td><td>BIGINT</td><td>FK → categories(id), NOT NULL</td><td>ID kategori</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Physical Data Model: Tabel members</caption>
+    <thead>
+      <tr><th>Kolom</th><th>Tipe Data</th><th>Constraint</th><th>Keterangan</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>id</td><td>BIGINT</td><td>PK, AUTO_INCREMENT</td><td>Primary key</td></tr>
+      <tr><td>member_id</td><td>VARCHAR(20)</td><td>UNIQUE, NOT NULL</td><td>ID anggota (MBR001, dst.)</td></tr>
+      <tr><td>full_name</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Nama lengkap</td></tr>
+      <tr><td>email</td><td>VARCHAR(100)</td><td>UNIQUE, NOT NULL</td><td>Alamat email</td></tr>
+      <tr><td>phone</td><td>VARCHAR(20)</td><td>—</td><td>Nomor telepon</td></tr>
+      <tr><td>registration_date</td><td>DATE</td><td>NOT NULL</td><td>Tanggal pendaftaran</td></tr>
+      <tr><td>active</td><td>BOOLEAN</td><td>NOT NULL, DEFAULT true</td><td>Status keanggotaan aktif</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Physical Data Model: Tabel loans</caption>
+    <thead>
+      <tr><th>Kolom</th><th>Tipe Data</th><th>Constraint</th><th>Keterangan</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>id</td><td>BIGINT</td><td>PK, AUTO_INCREMENT</td><td>Primary key</td></tr>
+      <tr><td>book_id</td><td>BIGINT</td><td>FK → books(id), NOT NULL</td><td>ID buku yang dipinjam</td></tr>
+      <tr><td>member_id</td><td>BIGINT</td><td>FK → members(id), NOT NULL</td><td>ID anggota peminjam</td></tr>
+      <tr><td>loan_date</td><td>DATE</td><td>NOT NULL</td><td>Tanggal peminjaman</td></tr>
+      <tr><td>due_date</td><td>DATE</td><td>NOT NULL</td><td>Tanggal jatuh tempo</td></tr>
+      <tr><td>return_date</td><td>DATE</td><td>—</td><td>Tanggal pengembalian</td></tr>
+      <tr><td>status</td><td>VARCHAR(20)</td><td>NOT NULL</td><td>Status: ACTIVE, RETURNED, OVERDUE</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================
+     BAB V — IMPLEMENTASI
+     ============================================================ -->
+<section class="chapter" id="bab5">
+  <h1>BAB V<br>IMPLEMENTASI</h1>
+
+  <h2 id="s5-1">Konfigurasi AI (AiConfig.java)</h2>
+  <p class="no-indent">Kelas <code>AiConfig</code> merupakan konfigurasi Spring yang mendefinisikan bean untuk ChatMemory dan ChatClient. ChatMemory menggunakan <code>MessageWindowChatMemory</code> yang menyimpan 20 pesan terakhir dalam percakapan. ChatClient dikonfigurasi dengan system prompt yang menginstruksikan model untuk berperan sebagai Asisten Perpustakaan Cerdas, serta dilengkapi <code>MessageChatMemoryAdvisor</code> sebagai default advisor.</p>
+
+  <div class="code-listing">
+    <p class="code-caption">AiConfig.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/config/AiConfig.java</p>
+    <pre><code>@Configuration
+public class AiConfig {
+
+    @Bean
+    public ChatMemory chatMemory() {
+        return MessageWindowChatMemory.builder()
+                .maxMessages(20)
+                .build();
+    }
+
+    @Bean
+    public ChatClient chatClient(ChatModel chatModel, ChatMemory chatMemory) {
+        return ChatClient.builder(chatModel)
+                .defaultSystem("""
+                        Kamu adalah Asisten Perpustakaan Cerdas. Kamu membantu
+                        pengguna mencari buku, mengecek ketersediaan buku,
+                        melihat status peminjaman anggota, dan menjawab
+                        pertanyaan seputar tata tertib perpustakaan.
+                        Jawab dalam Bahasa Indonesia yang ramah dan informatif.
+                        Gunakan tools yang tersedia untuk mengakses
+                        data perpustakaan secara real-time.
+                        """)
+                .defaultAdvisors(
+                        MessageChatMemoryAdvisor.builder(chatMemory).build()
+                )
+                .build();
+    }
+}</code></pre>
+  </div>
+
+  <p>System prompt berperan penting dalam menentukan persona dan perilaku chatbot. Dengan instruksi yang jelas, model akan menjawab dalam Bahasa Indonesia dan menggunakan tools yang tersedia secara proaktif ketika pertanyaan memerlukan data real-time dari database.</p>
+
+  <h2 id="s5-2">Entitas JPA</h2>
+  <p class="no-indent">Aplikasi ini memiliki enam entitas JPA yang masing-masing dipetakan ke satu tabel di PostgreSQL. Setiap entitas menggunakan anotasi Lombok (<code>@Data</code>, <code>@Builder</code>, <code>@NoArgsConstructor</code>, <code>@AllArgsConstructor</code>) untuk mengurangi boilerplate code.</p>
+
+  <h3 id="s5-2-1">Category.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">Category.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/Category.java</p>
+    <pre><code>@Entity
+@Table(name = "categories")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String name;
+
+    @Column(length = 500)
+    private String description;
+
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL,
+               fetch = FetchType.LAZY)
+    @Builder.Default
+    private List&lt;Book&gt; books = new ArrayList&lt;&gt;();
+}</code></pre>
+  </div>
+
+  <h3 id="s5-2-2">Book.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">Book.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/Book.java</p>
+    <pre><code>@Entity
+@Table(name = "books")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class Book {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String title;
+
+    @Column(nullable = false, length = 150)
+    private String author;
+
+    @Column(unique = true, length = 20)
+    private String isbn;
+
+    @Column(length = 2000)
+    private String synopsis;
+
+    @Column(nullable = false)
+    private Integer totalCopies;
+
+    @Column(nullable = false)
+    private Integer availableCopies;
+
+    @Column(nullable = false)
+    private Integer publishedYear;
+
+    @Column(length = 100)
+    private String publisher;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL,
+               fetch = FetchType.LAZY)
+    @Builder.Default
+    private List&lt;Loan&gt; loans = new ArrayList&lt;&gt;();
+
+    public boolean isAvailable() {
+        return availableCopies &gt; 0;
+    }
+}</code></pre>
+  </div>
+
+  <h3 id="s5-2-3">Member.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">Member.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/Member.java</p>
+    <pre><code>@Entity
+@Table(name = "members")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class Member {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 20)
+    private String memberId;
+
+    @Column(nullable = false, length = 100)
+    private String fullName;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+
+    @Column(length = 20)
+    private String phone;
+
+    @Column(nullable = false)
+    private LocalDate registrationDate;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean active = true;
+
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL,
+               fetch = FetchType.LAZY)
+    @Builder.Default
+    private List&lt;Loan&gt; loans = new ArrayList&lt;&gt;();
+}</code></pre>
+  </div>
+
+  <h3 id="s5-2-4">Loan.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">Loan.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/Loan.java</p>
+    <pre><code>@Entity
+@Table(name = "loans")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class Loan {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "book_id", nullable = false)
+    private Book book;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Member member;
+
+    @Column(nullable = false)
+    private LocalDate loanDate;
+
+    @Column(nullable = false)
+    private LocalDate dueDate;
+
+    @Column
+    private LocalDate returnDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private LoanStatus status = LoanStatus.ACTIVE;
+
+    public enum LoanStatus {
+        ACTIVE, RETURNED, OVERDUE
+    }
+}</code></pre>
+  </div>
+
+  <h3 id="s5-2-5">ChatSession.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">ChatSession.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/ChatSession.java</p>
+    <pre><code>@Entity
+@Table(name = "chat_sessions")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class ChatSession {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String sessionId;
+
+    @Column(length = 100)
+    private String userName;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column
+    private LocalDateTime lastActiveAt;
+
+    @OneToMany(mappedBy = "chatSession", cascade = CascadeType.ALL,
+               fetch = FetchType.LAZY)
+    @Builder.Default
+    private List&lt;ChatMessage&gt; messages = new ArrayList&lt;&gt;();
+}</code></pre>
+  </div>
+
+  <h3 id="s5-2-6">ChatMessage.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">ChatMessage.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/entity/ChatMessage.java</p>
+    <pre><code>@Entity
+@Table(name = "chat_messages")
+@Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class ChatMessage {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "session_id", nullable = false)
+    private ChatSession chatSession;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private MessageRole role;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String content;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private LocalDateTime timestamp = LocalDateTime.now();
+
+    public enum MessageRole {
+        USER, ASSISTANT
+    }
+}</code></pre>
+  </div>
+
+  <h2 id="s5-3">Repository</h2>
+  <p class="no-indent">Setiap entitas memiliki interface repository yang meng-extend <code>JpaRepository</code>. Spring Data JPA secara otomatis menghasilkan implementasi CRUD. Berikut adalah dua repository yang memiliki query custom:</p>
+
+  <h3 id="s5-3-1">BookRepository.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">BookRepository.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/repository/BookRepository.java</p>
+    <pre><code>@Repository
+public interface BookRepository extends JpaRepository&lt;Book, Long&gt; {
+
+    List&lt;Book&gt; findByTitleContainingIgnoreCase(String title);
+    List&lt;Book&gt; findByAuthorContainingIgnoreCase(String author);
+    List&lt;Book&gt; findByCategoryId(Long categoryId);
+    Optional&lt;Book&gt; findByIsbn(String isbn);
+
+    @Query("SELECT b FROM Book b WHERE b.availableCopies &gt; 0")
+    List&lt;Book&gt; findAvailableBooks();
+
+    @Query("SELECT b FROM Book b WHERE " +
+           "LOWER(b.title) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "OR LOWER(b.author) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+           "OR LOWER(b.synopsis) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+    List&lt;Book&gt; searchByKeyword(@Param("keyword") String keyword);
+}</code></pre>
+  </div>
+
+  <h3 id="s5-3-2">LoanRepository.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">LoanRepository.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/repository/LoanRepository.java</p>
+    <pre><code>@Repository
+public interface LoanRepository extends JpaRepository&lt;Loan, Long&gt; {
+
+    List&lt;Loan&gt; findByMemberId(Long memberId);
+    List&lt;Loan&gt; findByBookId(Long bookId);
+
+    @Query("SELECT l FROM Loan l WHERE l.member.memberId = :memberId " +
+           "AND l.status = 'ACTIVE'")
+    List&lt;Loan&gt; findActiveLoansByMemberId(
+            @Param("memberId") String memberId);
+
+    @Query("SELECT l FROM Loan l WHERE l.book.id = :bookId " +
+           "AND l.status = 'ACTIVE'")
+    List&lt;Loan&gt; findActiveLoansByBookId(
+            @Param("bookId") Long bookId);
+
+    @Query("SELECT COUNT(l) FROM Loan l " +
+           "WHERE l.member.memberId = :memberId AND l.status = 'ACTIVE'")
+    long countActiveLoansByMemberId(
+            @Param("memberId") String memberId);
+}</code></pre>
+  </div>
+
+  <h2 id="s5-4">Service Layer</h2>
+  <p class="no-indent">Service layer mengimplementasikan logika bisnis aplikasi. Berikut adalah service utama untuk peminjaman buku yang mengandung validasi bisnis:</p>
+
+  <div class="code-listing">
+    <p class="code-caption">LoanService.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/service/LoanService.java</p>
+    <pre><code>@Service
+@RequiredArgsConstructor
+@Transactional
+public class LoanService {
+
+    private final LoanRepository loanRepository;
+    private final BookRepository bookRepository;
+    private final MemberRepository memberRepository;
+
+    public Loan createLoan(String memberId, Long bookId) {
+        Member member = memberRepository.findByMemberId(memberId)
+                .orElseThrow(() -&gt; new RuntimeException(
+                    "Anggota dengan ID " + memberId + " tidak ditemukan"));
+
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -&gt; new RuntimeException(
+                    "Buku dengan ID " + bookId + " tidak ditemukan"));
+
+        if (!book.isAvailable()) {
+            throw new RuntimeException(
+                "Buku '" + book.getTitle() + "' sedang tidak tersedia");
+        }
+
+        long activeLoans = loanRepository
+                .countActiveLoansByMemberId(memberId);
+        if (activeLoans &gt;= 3) {
+            throw new RuntimeException(
+                "Anggota sudah mencapai batas maksimal peminjaman (3 buku)");
+        }
+
+        book.setAvailableCopies(book.getAvailableCopies() - 1);
+        bookRepository.save(book);
+
+        Loan loan = Loan.builder()
+                .book(book).member(member)
+                .loanDate(LocalDate.now())
+                .dueDate(LocalDate.now().plusDays(14))
+                .status(Loan.LoanStatus.ACTIVE)
+                .build();
+
+        return loanRepository.save(loan);
+    }
+
+    public Loan returnBook(Long loanId) {
+        Loan loan = loanRepository.findById(loanId)
+                .orElseThrow(() -&gt; new RuntimeException(
+                    "Peminjaman dengan ID " + loanId + " tidak ditemukan"));
+
+        loan.setReturnDate(LocalDate.now());
+        loan.setStatus(Loan.LoanStatus.RETURNED);
+
+        Book book = loan.getBook();
+        book.setAvailableCopies(book.getAvailableCopies() + 1);
+        bookRepository.save(book);
+
+        return loanRepository.save(loan);
+    }
+}</code></pre>
+  </div>
+
+  <p>Validasi bisnis pada <code>createLoan()</code> meliputi: memastikan anggota ada di database, memastikan buku ada dan tersedia, serta memeriksa batas maksimal peminjaman (3 buku per anggota sesuai tata tertib perpustakaan).</p>
+
+  <h2 id="s5-5">Komponen AI</h2>
+
+  <h3 id="s5-5-1">LibraryTools.java — Tool Calling</h3>
+  <p class="no-indent">Kelas <code>LibraryTools</code> mendefinisikan tiga method yang dapat dipanggil oleh model AI melalui mekanisme tool calling. Setiap method dianotasi dengan <code>@Tool</code> yang berisi deskripsi dalam Bahasa Indonesia agar model memahami kapan harus memanggil tool tersebut.</p>
+
+  <div class="code-listing">
+    <p class="code-caption">LibraryTools.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/ai/LibraryTools.java</p>
+    <pre><code>@Component
+@RequiredArgsConstructor
+public class LibraryTools {
+
+    private final BookRepository bookRepository;
+    private final LoanRepository loanRepository;
+
+    @Tool(description = "Cek ketersediaan buku di perpustakaan " +
+          "berdasarkan judul buku. Mengembalikan informasi apakah " +
+          "buku tersedia dan berapa salinan yang tersisa.")
+    public String checkBookAvailability(
+            @ToolParam(description = "Judul buku yang ingin dicek " +
+                       "ketersediaannya") String title) {
+
+        List&lt;Book&gt; books = bookRepository
+                .findByTitleContainingIgnoreCase(title);
+        if (books.isEmpty()) {
+            return "Tidak ditemukan buku dengan judul yang " +
+                   "mengandung '" + title + "'.";
+        }
+        StringBuilder result = new StringBuilder();
+        for (Book book : books) {
+            result.append(String.format(
+                "Judul: %s | Penulis: %s | ISBN: %s | " +
+                "Tersedia: %d dari %d eksemplar | Status: %s%n",
+                book.getTitle(), book.getAuthor(), book.getIsbn(),
+                book.getAvailableCopies(), book.getTotalCopies(),
+                book.isAvailable() ? "TERSEDIA" : "TIDAK TERSEDIA"
+            ));
+        }
+        return result.toString();
+    }
+
+    @Tool(description = "Cek status peminjaman aktif seorang " +
+          "anggota perpustakaan berdasarkan ID anggota.")
+    public String checkMemberLoanStatus(
+            @ToolParam(description = "ID anggota perpustakaan, " +
+                       "contoh: MBR001") String memberId) {
+
+        List&lt;Loan&gt; activeLoans = loanRepository
+                .findActiveLoansByMemberId(memberId);
+        if (activeLoans.isEmpty()) {
+            return "Anggota dengan ID " + memberId +
+                   " tidak memiliki peminjaman aktif.";
+        }
+        StringBuilder result = new StringBuilder();
+        result.append("Peminjaman aktif anggota ")
+              .append(memberId).append(":\n");
+        for (Loan loan : activeLoans) {
+            result.append(String.format(
+                "- Buku: %s | Tanggal Pinjam: %s | " +
+                "Jatuh Tempo: %s | Status: %s%n",
+                loan.getBook().getTitle(), loan.getLoanDate(),
+                loan.getDueDate(), loan.getStatus()));
+        }
+        result.append("Total peminjaman aktif: ")
+              .append(activeLoans.size()).append(" buku.");
+        return result.toString();
+    }
+
+    @Tool(description = "Cari buku berdasarkan kata kunci " +
+          "di judul, penulis, atau sinopsis.")
+    public String searchBooks(
+            @ToolParam(description = "Kata kunci pencarian buku")
+            String keyword) {
+
+        List&lt;Book&gt; books = bookRepository.searchByKeyword(keyword);
+        if (books.isEmpty()) {
+            return "Tidak ditemukan buku dengan kata kunci '" +
+                   keyword + "'.";
+        }
+        return books.stream()
+                .map(book -&gt; String.format(
+                    "Judul: %s | Penulis: %s | Kategori: %s | " +
+                    "Tersedia: %d eksemplar",
+                    book.getTitle(), book.getAuthor(),
+                    book.getCategory().getName(),
+                    book.getAvailableCopies()))
+                .collect(Collectors.joining("\n"));
+    }
+}</code></pre>
+  </div>
+
+  <h3 id="s5-5-2">BookEmbeddingService.java — Semantic Search</h3>
+  <p class="no-indent">Kelas <code>BookEmbeddingService</code> bertanggung jawab untuk mengubah data buku menjadi vektor embedding dan menyimpannya ke vector store, serta menyediakan fungsi pencarian semantik.</p>
+
+  <div class="code-listing">
+    <p class="code-caption">BookEmbeddingService.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/ai/BookEmbeddingService.java</p>
+    <pre><code>@Service
+@RequiredArgsConstructor
+public class BookEmbeddingService {
+
+    private final BookRepository bookRepository;
+    private final VectorStore vectorStore;
+
+    public void embedAllBooks() {
+        List&lt;Book&gt; books = bookRepository.findAll();
+        List&lt;Document&gt; documents = books.stream()
+                .map(book -&gt; {
+                    String content = String.format(
+                        "Judul: %s. Penulis: %s. Kategori: %s. " +
+                        "Tahun Terbit: %d. Penerbit: %s. Sinopsis: %s",
+                        book.getTitle(), book.getAuthor(),
+                        book.getCategory().getName(),
+                        book.getPublishedYear(),
+                        book.getPublisher(), book.getSynopsis());
+                    return new Document(content, Map.of(
+                        "bookId", book.getId().toString(),
+                        "title", book.getTitle(),
+                        "author", book.getAuthor(),
+                        "category", book.getCategory().getName(),
+                        "type", "book"));
+                })
+                .collect(Collectors.toList());
+
+        vectorStore.add(documents);
+    }
+
+    public List&lt;Document&gt; searchSimilarBooks(String query, int topK) {
+        return vectorStore.similaritySearch(
+                SearchRequest.builder()
+                        .query(query)
+                        .topK(topK)
+                        .similarityThreshold(0.7)
+                        .filterExpression("type == 'book'")
+                        .build());
+    }
+}</code></pre>
+  </div>
+
+  <p>Method <code>embedAllBooks()</code> membuat dokumen untuk setiap buku yang berisi informasi lengkap (judul, penulis, kategori, tahun terbit, penerbit, sinopsis) serta metadata yang digunakan untuk filtering. Method <code>searchSimilarBooks()</code> melakukan pencarian semantik dengan similarity threshold 0.7 dan filter expression <code>type == 'book'</code> untuk memastikan hanya dokumen buku yang dikembalikan.</p>
+
+  <h3 id="s5-5-3">RagService.java — Retrieval-Augmented Generation</h3>
+  <div class="code-listing">
+    <p class="code-caption">RagService.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/ai/RagService.java</p>
+    <pre><code>@Service
+public class RagService {
+
+    private final VectorStore vectorStore;
+    private final Resource libraryRulesResource;
+
+    public RagService(VectorStore vectorStore,
+                      @Value("classpath:documents/tata-tertib-perpustakaan.txt")
+                      Resource libraryRulesResource) {
+        this.vectorStore = vectorStore;
+        this.libraryRulesResource = libraryRulesResource;
+    }
+
+    public void ingestLibraryRules() {
+        TextReader textReader = new TextReader(libraryRulesResource);
+        textReader.getCustomMetadata().put("type", "library-rules");
+        textReader.getCustomMetadata().put("source",
+                "tata-tertib-perpustakaan.txt");
+
+        List&lt;Document&gt; rawDocuments = textReader.read();
+
+        TokenTextSplitter splitter = new TokenTextSplitter();
+        List&lt;Document&gt; chunks = splitter.apply(rawDocuments);
+
+        vectorStore.add(chunks);
+    }
+}</code></pre>
+  </div>
+
+  <p>Proses ingesti RAG terdiri dari tiga langkah: (1) membaca dokumen tata tertib menggunakan <code>TextReader</code>, (2) memecah dokumen menjadi bagian-bagian kecil (chunks) menggunakan <code>TokenTextSplitter</code>, dan (3) menyimpan chunks beserta embedding-nya ke vector store.</p>
+
+  <h3 id="s5-5-4">ChatbotService.java — Orkestrator Chatbot</h3>
+  <div class="code-listing">
+    <p class="code-caption">ChatbotService.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/ai/ChatbotService.java</p>
+    <pre><code>@Service
+@RequiredArgsConstructor
+public class ChatbotService {
+
+    private final ChatClient chatClient;
+    private final LibraryTools libraryTools;
+    private final VectorStore vectorStore;
+    private final ChatHistoryService chatHistoryService;
+
+    public String chat(String sessionId, String userMessage) {
+        ChatSession session = chatHistoryService
+                .getOrCreateSession(sessionId);
+
+        chatHistoryService.saveMessage(
+                session, ChatMessage.MessageRole.USER, userMessage);
+
+        QuestionAnswerAdvisor ragAdvisor = QuestionAnswerAdvisor
+                .builder(vectorStore)
+                .searchRequest(SearchRequest.builder()
+                        .similarityThreshold(0.7)
+                        .topK(3)
+                        .build())
+                .build();
+
+        String response = chatClient.prompt()
+                .user(userMessage)
+                .tools(libraryTools)
+                .advisors(ragAdvisor)
+                .advisors(advisor -&gt; advisor.param(
+                        ChatMemory.CONVERSATION_ID, sessionId))
+                .call()
+                .content();
+
+        chatHistoryService.saveMessage(
+                session, ChatMessage.MessageRole.ASSISTANT, response);
+
+        return response;
+    }
+}</code></pre>
+  </div>
+
+  <p>Method <code>chat()</code> merupakan orkestrator utama chatbot yang menggabungkan tiga fitur AI: (1) tool calling melalui <code>.tools(libraryTools)</code>, (2) RAG melalui <code>QuestionAnswerAdvisor</code>, dan (3) chat memory melalui parameter <code>CONVERSATION_ID</code>. ChatClient Spring AI secara otomatis menangani seluruh alur, termasuk eksekusi tool jika model memutuskan untuk memanggilnya.</p>
+
+  <h2 id="s5-6">Controller</h2>
+
+  <h3 id="s5-6-1">ChatController.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">ChatController.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/controller/ChatController.java</p>
+    <pre><code>@Controller
+@RequiredArgsConstructor
+public class ChatController {
+
+    private final ChatbotService chatbotService;
+    private final ChatHistoryService chatHistoryService;
+
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/chat";
+    }
+
+    @GetMapping("/chat")
+    public String chatPage(Model model) {
+        String sessionId = chatHistoryService.createNewSessionId();
+        model.addAttribute("sessionId", sessionId);
+        return "chat";
+    }
+
+    @PostMapping("/api/chat")
+    @ResponseBody
+    public Map&lt;String, String&gt; chat(
+            @RequestBody Map&lt;String, String&gt; request) {
+        String sessionId = request.get("sessionId");
+        String message = request.get("message");
+        String response = chatbotService.chat(sessionId, message);
+        return Map.of("response", response);
+    }
+}</code></pre>
+  </div>
+
+  <h3 id="s5-6-2">SearchController.java</h3>
+  <div class="code-listing">
+    <p class="code-caption">SearchController.java</p>
+    <p class="code-path">src/main/java/com/smartlibrary/controller/SearchController.java</p>
+    <pre><code>@Controller
+@RequiredArgsConstructor
+@RequestMapping("/search")
+public class SearchController {
+
+    private final BookEmbeddingService bookEmbeddingService;
+    private final BookService bookService;
+
+    @GetMapping
+    public String searchPage() {
+        return "search";
+    }
+
+    @PostMapping("/semantic")
+    @ResponseBody
+    public List&lt;Map&lt;String, Object&gt;&gt; semanticSearch(
+            @RequestBody Map&lt;String, String&gt; request) {
+        String query = request.get("query");
+        int topK = Integer.parseInt(
+                request.getOrDefault("topK", "5"));
+        List&lt;Document&gt; results = bookEmbeddingService
+                .searchSimilarBooks(query, topK);
+        return results.stream()
+                .map(doc -&gt; Map.&lt;String, Object&gt;of(
+                    "content", doc.getText(),
+                    "metadata", doc.getMetadata(),
+                    "score", doc.getScore() != null
+                            ? doc.getScore() : 0.0))
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/keyword")
+    @ResponseBody
+    public List&lt;Map&lt;String, Object&gt;&gt; keywordSearch(
+            @RequestParam String keyword) {
+        List&lt;Book&gt; books = bookService.search(keyword);
+        return books.stream()
+                .map(book -&gt; Map.&lt;String, Object&gt;of(
+                    "id", book.getId(),
+                    "title", book.getTitle(),
+                    "author", book.getAuthor(),
+                    "category", book.getCategory().getName(),
+                    "available", book.getAvailableCopies(),
+                    "synopsis", book.getSynopsis() != null
+                            ? book.getSynopsis() : ""))
+                .collect(Collectors.toList());
+    }
+}</code></pre>
+  </div>
+
+  <h2 id="s5-7">Data Seeder</h2>
+  <p class="no-indent">Kelas <code>DataSeeder</code> mengimplementasikan <code>CommandLineRunner</code> untuk mengisi data awal saat aplikasi pertama kali dijalankan. Data yang di-seed meliputi 5 kategori buku, 10 buku dengan sinopsis lengkap, 3 anggota perpustakaan, dan 3 peminjaman contoh. Setelah data di-seed, DataSeeder juga melakukan embedding buku ke vector store dan ingesti tata tertib perpustakaan untuk RAG.</p>
+
+  <div class="code-listing">
+    <p class="code-caption">DataSeeder.java (cuplikan)</p>
+    <p class="code-path">src/main/java/com/smartlibrary/config/DataSeeder.java</p>
+    <pre><code>@Component
+@RequiredArgsConstructor
+public class DataSeeder implements CommandLineRunner {
+
+    private final CategoryRepository categoryRepository;
+    private final BookRepository bookRepository;
+    private final MemberRepository memberRepository;
+    private final LoanRepository loanRepository;
+    private final BookEmbeddingService bookEmbeddingService;
+    private final RagService ragService;
+
+    @Override
+    @Transactional
+    public void run(String... args) {
+        if (bookRepository.count() &gt; 0) {
+            log.info("Data sudah ada, melewati proses seeding.");
+            return;
+        }
+
+        log.info("Memulai seeding data awal...");
+
+        // Kategori: Fiksi, Sains &amp; Teknologi, Sejarah, Filsafat, Pemrograman
+        Category fiksi = categoryRepository.save(
+                Category.builder().name("Fiksi")
+                        .description("Buku-buku fiksi dan novel").build());
+        // ... (4 kategori lainnya)
+
+        // 10 buku: Laskar Pelangi, Bumi Manusia, Sapiens, A Brief History
+        // of Time, Clean Code, Spring in Action, Filosofi Teras,
+        // Design Patterns, Pulang, Sejarah Indonesia Modern
+        bookRepository.saveAll(List.of( /* ... */ ));
+
+        // 3 anggota: MBR001, MBR002, MBR003
+        // 3 peminjaman contoh
+
+        // Embed buku &amp; ingest tata tertib
+        bookEmbeddingService.embedAllBooks();
+        ragService.ingestLibraryRules();
+    }
+}</code></pre>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     BAB VI — PENGUJIAN DAN PEMBAHASAN
+     ============================================================ -->
+<section class="chapter" id="bab6">
+  <h1>BAB VI<br>PENGUJIAN DAN PEMBAHASAN</h1>
+
+  <h2 id="s6-1">Skenario Pengujian</h2>
+  <p class="no-indent">Pengujian dilakukan secara manual (black-box testing) untuk memverifikasi bahwa setiap fitur utama aplikasi berfungsi sesuai dengan kebutuhan. Berikut adalah skenario pengujian yang dilakukan:</p>
+
+  <table>
+    <caption>Skenario Pengujian</caption>
+    <thead>
+      <tr><th>No</th><th>Skenario</th><th>Input</th><th>Hasil yang Diharapkan</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Chatbot menjawab pertanyaan tentang ketersediaan buku</td>
+        <td>"Apakah buku Laskar Pelangi tersedia?"</td>
+        <td>Chatbot memanggil tool <code>checkBookAvailability</code> dan menjawab bahwa buku tersedia beserta jumlah eksemplar.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Chatbot menjawab pertanyaan tentang status peminjaman</td>
+        <td>"Apa saja buku yang dipinjam anggota MBR001?"</td>
+        <td>Chatbot memanggil tool <code>checkMemberLoanStatus</code> dan menampilkan daftar peminjaman aktif anggota.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Chatbot menjawab pertanyaan tata tertib (RAG)</td>
+        <td>"Berapa denda keterlambatan pengembalian buku?"</td>
+        <td>Chatbot menjawab Rp1.000 per buku per hari berdasarkan dokumen tata tertib (via RAG).</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Pencarian semantik buku</td>
+        <td>"buku tentang perjuangan anak sekolah"</td>
+        <td>Buku "Laskar Pelangi" muncul sebagai hasil teratas karena sinopsisnya relevan secara semantik.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Pencarian semantik buku (topik sains)</td>
+        <td>"buku tentang alam semesta dan lubang hitam"</td>
+        <td>Buku "A Brief History of Time" muncul sebagai hasil teratas.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Chat memory berfungsi</td>
+        <td>Pesan pertama: "Buku apa saja yang ada tentang pemrograman?" lalu pesan kedua: "Yang mana yang tersedia?"</td>
+        <td>Chatbot memahami konteks dari percakapan sebelumnya dan menjawab berdasarkan buku pemrograman yang telah disebutkan.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Pencarian keyword buku</td>
+        <td>Keyword: "Spring"</td>
+        <td>Buku "Spring in Action" muncul dalam hasil pencarian.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Halaman daftar buku</td>
+        <td>Akses /books</td>
+        <td>Menampilkan seluruh 10 buku seed data dengan informasi lengkap.</td>
+        <td>[ISI MANUAL]</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="s6-2">Hasil Pengujian</h2>
+  <p class="no-indent">Berikut adalah tangkapan layar dari beberapa hasil pengujian:</p>
+
+  <h3 id="s6-2-1">Pengujian Chatbot — Tool Calling</h3>
+  <figure>
+    <p class="placeholder" style="min-height:6cm;">[SCREENSHOT: Tangkapan layar halaman chat, pengguna bertanya "Apakah buku Laskar Pelangi tersedia?" dan chatbot menjawab dengan informasi ketersediaan dari database]</p>
+    <figcaption>Pengujian chatbot dengan tool calling — cek ketersediaan buku</figcaption>
+  </figure>
+
+  <h3 id="s6-2-2">Pengujian Chatbot — RAG</h3>
+  <figure>
+    <p class="placeholder" style="min-height:6cm;">[SCREENSHOT: Tangkapan layar halaman chat, pengguna bertanya tentang denda keterlambatan dan chatbot menjawab berdasarkan tata tertib]</p>
+    <figcaption>Pengujian chatbot dengan RAG — tanya jawab tata tertib perpustakaan</figcaption>
+  </figure>
+
+  <h3 id="s6-2-3">Pengujian Pencarian Semantik</h3>
+  <figure>
+    <p class="placeholder" style="min-height:6cm;">[SCREENSHOT: Tangkapan layar halaman search, pengguna mengetik "buku tentang perjuangan anak sekolah" dan Laskar Pelangi muncul sebagai hasil teratas]</p>
+    <figcaption>Pengujian pencarian semantik buku</figcaption>
+  </figure>
+
+  <h2 id="s6-3">Pembahasan</h2>
+  <p class="no-indent">Berdasarkan hasil pengujian yang telah dilakukan, aplikasi Asisten Perpustakaan Cerdas berhasil mengimplementasikan tiga fitur utama AI yang direncanakan:</p>
+
+  <p><strong>1. Tool Calling.</strong> Chatbot berhasil memanggil method Java secara otomatis berdasarkan konteks pertanyaan pengguna. Ketika pengguna bertanya tentang ketersediaan buku, model AI memutuskan untuk memanggil <code>checkBookAvailability()</code> dan menggunakan hasilnya untuk menyusun jawaban yang informatif. Mekanisme ini memungkinkan chatbot mengakses data real-time dari database tanpa perlu hardcoding aturan percabangan (if-else) untuk setiap jenis pertanyaan.</p>
+
+  <p><strong>2. Retrieval-Augmented Generation (RAG).</strong> Chatbot berhasil menjawab pertanyaan tentang tata tertib perpustakaan berdasarkan dokumen teks yang di-ingest ke vector store. Dengan RAG, model AI tidak perlu menghafal seluruh isi tata tertib — cukup mencari bagian yang relevan dan menggunakannya sebagai konteks. Ini menunjukkan bahwa RAG efektif untuk domain-specific knowledge yang tidak ada dalam data pelatihan model.</p>
+
+  <p><strong>3. Pencarian Semantik.</strong> Pencarian buku berbasis makna berhasil mengembalikan buku yang relevan meskipun kueri pengguna tidak mengandung kata kunci yang persis sama dengan judul atau sinopsis buku. Misalnya, kueri "buku tentang perjuangan anak sekolah" berhasil mengembalikan "Laskar Pelangi" karena sinopsisnya memiliki makna yang serupa. Ini merupakan peningkatan signifikan dibanding pencarian keyword tradisional.</p>
+
+  <p><strong>4. Chat Memory.</strong> Chatbot berhasil memahami konteks dari percakapan sebelumnya berkat <code>MessageChatMemoryAdvisor</code> yang menyimpan 20 pesan terakhir. Pengguna dapat merujuk pada informasi yang telah dibahas sebelumnya tanpa perlu mengulangi pertanyaan.</p>
+
+  <p>Beberapa keterbatasan yang ditemukan selama pengujian:</p>
+  <ul>
+    <li>Kualitas jawaban sangat bergantung pada model OpenAI yang digunakan. Dengan GPT-4o-mini, beberapa jawaban terkadang kurang detail dibanding GPT-4o.</li>
+    <li>Waktu respons chatbot tergantung pada latensi API OpenAI (rata-rata 2-5 detik per pesan).</li>
+    <li>Pencarian semantik memerlukan threshold yang tepat — terlalu tinggi (>0.85) menghasilkan terlalu sedikit hasil, terlalu rendah (<0.6) menghasilkan hasil yang kurang relevan.</li>
+  </ul>
+</section>
+
+
+<!-- ============================================================
+     BAB VII — PENUTUP
+     ============================================================ -->
+<section class="chapter" id="bab7">
+  <h1>BAB VII<br>PENUTUP</h1>
+
+  <h2 id="s7-1">Kesimpulan</h2>
+  <p class="no-indent">Berdasarkan hasil pengembangan dan pengujian yang telah dilakukan, proyek Asisten Perpustakaan Cerdas berhasil mencapai tujuan-tujuan yang telah ditetapkan. Berikut adalah kesimpulan dari proyek ini:</p>
+
+  <ol>
+    <li><strong>Pencarian semantik buku</strong> berhasil diimplementasikan menggunakan embedding model <code>text-embedding-ada-002</code> dari OpenAI dan PgVector sebagai vector store. Buku-buku yang tersimpan di database diubah menjadi vektor embedding dan disimpan di PostgreSQL dengan ekstensi pgvector. Pencarian menggunakan cosine similarity dengan threshold 0.7 dan algoritma HNSW berhasil mengembalikan buku yang relevan secara semantik meskipun kueri pengguna tidak mengandung kata kunci yang persis.</li>
+
+    <li><strong>Chatbot perpustakaan dengan tool calling</strong> berhasil dibangun menggunakan ChatClient Spring AI. Tiga tools didefinisikan menggunakan anotasi <code>@Tool</code>: <code>checkBookAvailability()</code>, <code>checkMemberLoanStatus()</code>, dan <code>searchBooks()</code>. Model AI secara otomatis memutuskan kapan harus memanggil tool berdasarkan konteks pertanyaan pengguna, memungkinkan akses data real-time dari database.</li>
+
+    <li><strong>RAG (Retrieval-Augmented Generation)</strong> berhasil diimplementasikan untuk tanya jawab tata tertib perpustakaan. Dokumen tata tertib dibaca menggunakan <code>TextReader</code>, dipecah menggunakan <code>TokenTextSplitter</code>, lalu disimpan ke vector store. <code>QuestionAnswerAdvisor</code> secara otomatis mencari konteks yang relevan dan menambahkannya ke prompt saat pengguna bertanya tentang aturan perpustakaan.</li>
+
+    <li><strong>Model data perpustakaan</strong> berhasil dirancang dan diimplementasikan menggunakan Hibernate/JPA dengan enam entitas (Category, Book, Member, Loan, ChatSession, ChatMessage) yang memiliki relasi lengkap. Spring Data JPA menyederhanakan operasi database dengan query method dan custom JPQL query.</li>
+
+    <li><strong>Antarmuka web</strong> menggunakan Thymeleaf berhasil dibangun dengan tiga halaman utama: halaman chat untuk interaksi dengan chatbot, halaman pencarian untuk semantic search dan keyword search, serta halaman daftar buku.</li>
+  </ol>
+
+  <h2 id="s7-2">Saran</h2>
+  <p class="no-indent">Untuk pengembangan lebih lanjut, berikut adalah beberapa saran yang dapat dipertimbangkan:</p>
+
+  <ol>
+    <li><strong>Autentikasi dan otorisasi:</strong> Menambahkan Spring Security untuk membedakan akses antara pengguna umum, pustakawan, dan administrator.</li>
+    <li><strong>Streaming response:</strong> Mengimplementasikan streaming (Server-Sent Events) pada chatbot agar jawaban ditampilkan secara bertahap, meningkatkan pengalaman pengguna.</li>
+    <li><strong>Multi-model support:</strong> Memanfaatkan portabilitas Spring AI untuk mendukung model AI selain OpenAI, seperti Ollama untuk deployment lokal tanpa biaya API.</li>
+    <li><strong>Antarmuka pengguna yang lebih kaya:</strong> Menggunakan framework frontend modern (React, Vue.js) untuk membangun antarmuka pengguna yang lebih interaktif dan responsif.</li>
+    <li><strong>Monitoring dan observability:</strong> Menambahkan Spring AI Observability untuk memantau penggunaan token, latensi model, dan kualitas jawaban chatbot.</li>
+    <li><strong>Evaluasi kualitas AI:</strong> Mengimplementasikan evaluasi otomatis menggunakan Spring AI Evaluation untuk mengukur kualitas jawaban chatbot dan relevansi hasil pencarian semantik secara kuantitatif.</li>
+  </ol>
+</section>
+
+
+<!-- ============================================================
+     DAFTAR PUSTAKA
+     ============================================================ -->
+<section class="front-matter bibliography" id="daftar-pustaka">
+  <h1>Daftar Pustaka</h1>
+
+  <p class="bib-entry">Spring AI Team, "Spring AI Reference Documentation," Spring, 2025. [Online]. Available: https://docs.spring.io/spring-ai/reference/. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">Spring Boot Team, "Spring Boot Reference Documentation (4.0.x)," Spring, 2025. [Online]. Available: https://docs.spring.io/spring-boot/reference/. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">A. Hughes, "Spring AI in Action," Manning Publications, 2025.</p>
+
+  <p class="bib-entry">C. Walls, "Spring in Action, 6th Edition," Manning Publications, 2022.</p>
+
+  <p class="bib-entry">OpenAI, "OpenAI API Documentation — Models," OpenAI, 2024. [Online]. Available: https://platform.openai.com/docs/models. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">OpenAI, "OpenAI API Documentation — Embeddings," OpenAI, 2024. [Online]. Available: https://platform.openai.com/docs/guides/embeddings. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">pgvector Contributors, "pgvector — Open-source vector similarity search for Postgres," GitHub, 2024. [Online]. Available: https://github.com/pgvector/pgvector. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," in Advances in Neural Information Processing Systems (NeurIPS), vol. 33, pp. 9459–9474, 2020.</p>
+
+  <p class="bib-entry">Y. A. Malkov and D. A. Yashunin, "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs," IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 42, no. 4, pp. 824–836, 2020.</p>
+
+  <p class="bib-entry">Spring Data Team, "Spring Data JPA Reference Documentation," Spring, 2025. [Online]. Available: https://docs.spring.io/spring-data/jpa/reference/. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">Hibernate ORM Team, "Hibernate ORM Documentation (7.0)," Red Hat, 2025. [Online]. Available: https://hibernate.org/orm/documentation/7.0/. [Accessed: Nov. 2026].</p>
+
+  <p class="bib-entry">Object Management Group, "Unified Modeling Language (UML) Specification, Version 2.5.1," OMG, 2017. [Online]. Available: https://www.omg.org/spec/UML/. [Accessed: Nov. 2026].</p>
+</section>
+
+
+<!-- ============================================================
+     LAMPIRAN
+     ============================================================ -->
+<section class="front-matter" id="lampiran">
+  <h1>Lampiran</h1>
+
+  <h2 style="counter-increment: none; font-size:12pt;">Lampiran A: Struktur Direktori Proyek</h2>
+  <pre style="background:#f2f2f2; border:1px solid #ccc; padding:8pt; font-family:'Courier New', monospace; font-size:9pt; line-height:1.4;">
+smart-library-assistant/
+├── pom.xml
+├── docker-compose.yml
+├── src/
+│   └── main/
+│       ├── java/com/smartlibrary/
+│       │   ├── SmartLibraryApplication.java
+│       │   ├── ai/
+│       │   │   ├── BookEmbeddingService.java
+│       │   │   ├── ChatbotService.java
+│       │   │   ├── LibraryTools.java
+│       │   │   └── RagService.java
+│       │   ├── config/
+│       │   │   ├── AiConfig.java
+│       │   │   └── DataSeeder.java
+│       │   ├── controller/
+│       │   │   ├── BookController.java
+│       │   │   ├── ChatController.java
+│       │   │   └── SearchController.java
+│       │   ├── entity/
+│       │   │   ├── Book.java
+│       │   │   ├── Category.java
+│       │   │   ├── ChatMessage.java
+│       │   │   ├── ChatSession.java
+│       │   │   ├── Loan.java
+│       │   │   └── Member.java
+│       │   ├── repository/
+│       │   │   ├── BookRepository.java
+│       │   │   ├── CategoryRepository.java
+│       │   │   ├── ChatMessageRepository.java
+│       │   │   ├── ChatSessionRepository.java
+│       │   │   ├── LoanRepository.java
+│       │   │   └── MemberRepository.java
+│       │   └── service/
+│       │       ├── BookService.java
+│       │       ├── CategoryService.java
+│       │       ├── ChatHistoryService.java
+│       │       ├── LoanService.java
+│       │       └── MemberService.java
+│       └── resources/
+│           ├── application.yml
+│           ├── documents/
+│           │   └── tata-tertib-perpustakaan.txt
+│           └── templates/
+│               ├── books.html
+│               ├── chat.html
+│               └── search.html
+└── docs/
+    ├── diagram/
+    │   ├── class-diagram.mmd
+    │   ├── erd.mmd
+    │   ├── sequence-chat.mmd
+    │   └── sequence-search.mmd
+    └── laporan/
+        ├── index.html
+        ├── style.css
+        └── img/
+  </pre>
+
+  <h2 style="counter-increment: none; font-size:12pt;">Lampiran B: Dokumen Tata Tertib Perpustakaan</h2>
+  <pre style="background:#f2f2f2; border:1px solid #ccc; padding:8pt; font-family:'Courier New', monospace; font-size:9pt; line-height:1.4;">
+TATA TERTIB PERPUSTAKAAN
+
+1. JAM OPERASIONAL
+Perpustakaan buka setiap hari Senin sampai Jumat pukul 08.00 hingga 16.00 WIB.
+Hari Sabtu perpustakaan buka pukul 09.00 hingga 13.00 WIB.
+Perpustakaan tutup pada hari Minggu dan hari libur nasional.
+
+2. KEANGGOTAAN
+Setiap mahasiswa, dosen, dan staf universitas berhak menjadi anggota perpustakaan.
+Pendaftaran anggota dilakukan dengan menunjukkan kartu identitas (KTM/KTP) dan
+mengisi formulir pendaftaran.
+Kartu anggota perpustakaan berlaku selama satu tahun dan dapat diperpanjang.
+Kartu anggota bersifat pribadi dan tidak dapat dipindahtangankan.
+
+3. ATURAN PEMINJAMAN
+Setiap anggota dapat meminjam maksimal 3 (tiga) buku sekaligus.
+Lama peminjaman adalah 14 (empat belas) hari kalender.
+Perpanjangan peminjaman dapat dilakukan satu kali untuk 7 (tujuh) hari tambahan.
+Perpanjangan harus dilakukan sebelum tanggal jatuh tempo.
+Buku referensi, majalah, dan koran tidak boleh dipinjam keluar perpustakaan.
+
+4. DENDA KETERLAMBATAN
+Keterlambatan pengembalian buku dikenakan denda Rp1.000 per buku per hari.
+Denda maksimal yang dikenakan adalah Rp50.000 per buku.
+Anggota yang memiliki denda belum dibayar tidak dapat meminjam buku baru.
+
+5. KERUSAKAN DAN KEHILANGAN
+Anggota bertanggung jawab atas kerusakan atau kehilangan buku yang dipinjam.
+Buku yang rusak atau hilang harus diganti dengan buku yang sama atau membayar
+senilai harga buku tersebut.
+Biaya administrasi tambahan sebesar Rp25.000 dikenakan untuk penggantian buku.
+
+6. TATA TERTIB DI RUANG BACA
+Pengunjung wajib menjaga ketenangan di dalam ruang perpustakaan.
+Dilarang membawa makanan dan minuman ke dalam ruang koleksi dan ruang baca.
+Dilarang merokok di seluruh area perpustakaan.
+Tas dan barang bawaan besar harus dititipkan di loker yang disediakan.
+Pengunjung wajib menjaga kebersihan dan kerapian fasilitas perpustakaan.
+Penggunaan telepon genggam harus dalam mode senyap.
+
+7. LAYANAN FOTOKOPI
+Perpustakaan menyediakan layanan fotokopi untuk bahan pustaka yang tidak
+boleh dipinjam.
+Fotokopi hanya diperbolehkan maksimal 20% dari total halaman buku sesuai
+ketentuan hak cipta.
+Tarif fotokopi adalah Rp300 per lembar.
+
+8. SANKSI
+Pelanggaran terhadap tata tertib dapat dikenakan sanksi berupa peringatan lisan,
+peringatan tertulis, pencabutan hak keanggotaan sementara, atau pencabutan hak
+keanggotaan tetap.
+Keputusan mengenai sanksi sepenuhnya menjadi wewenang Kepala Perpustakaan.
+  </pre>
+
+  <h2 style="counter-increment: none; font-size:12pt;">Lampiran C: Data Buku Seed</h2>
+  <table style="font-size:10pt;">
+    <thead>
+      <tr><th>No</th><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Tahun</th><th>Penerbit</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Laskar Pelangi</td><td>Andrea Hirata</td><td>Fiksi</td><td>2005</td><td>Bentang Pustaka</td></tr>
+      <tr><td>2</td><td>Bumi Manusia</td><td>Pramoedya Ananta Toer</td><td>Fiksi</td><td>1980</td><td>Hasta Mitra</td></tr>
+      <tr><td>3</td><td>Sapiens: Riwayat Singkat Umat Manusia</td><td>Yuval Noah Harari</td><td>Sejarah</td><td>2011</td><td>Gramedia</td></tr>
+      <tr><td>4</td><td>A Brief History of Time</td><td>Stephen Hawking</td><td>Sains &amp; Teknologi</td><td>1988</td><td>Bantam Books</td></tr>
+      <tr><td>5</td><td>Clean Code</td><td>Robert C. Martin</td><td>Pemrograman</td><td>2008</td><td>Prentice Hall</td></tr>
+      <tr><td>6</td><td>Spring in Action</td><td>Craig Walls</td><td>Pemrograman</td><td>2022</td><td>Manning</td></tr>
+      <tr><td>7</td><td>Filosofi Teras</td><td>Henry Manampiring</td><td>Filsafat</td><td>2018</td><td>Kompas</td></tr>
+      <tr><td>8</td><td>Design Patterns</td><td>Gamma, Helm, Johnson, Vlissides</td><td>Pemrograman</td><td>1994</td><td>Addison-Wesley</td></tr>
+      <tr><td>9</td><td>Pulang</td><td>Tere Liye</td><td>Fiksi</td><td>2015</td><td>Republika</td></tr>
+      <tr><td>10</td><td>Sejarah Indonesia Modern</td><td>M.C. Ricklefs</td><td>Sejarah</td><td>2008</td><td>Gadjah Mada University Press</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

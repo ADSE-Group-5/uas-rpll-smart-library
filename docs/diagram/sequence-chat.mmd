@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor User as Pengguna
+    participant CC as ChatController
+    participant CBS as ChatbotService
+    participant CHS as ChatHistoryService
+    participant QAA as QuestionAnswerAdvisor
+    participant VS as VectorStore
+    participant ChatClient as ChatClient
+    participant LT as LibraryTools
+    participant BR as BookRepository
+    participant LLM as OpenAI GPT-4o-mini
+
+    User->>CC: POST /api/chat {sessionId, message}
+    CC->>CBS: chat(sessionId, message)
+    CBS->>CHS: getOrCreateSession(sessionId)
+    CHS-->>CBS: ChatSession
+    CBS->>CHS: saveMessage(session, USER, message)
+
+    CBS->>QAA: build advisor (VectorStore)
+    CBS->>ChatClient: prompt().user(message).tools(libraryTools).advisors(ragAdvisor)
+
+    ChatClient->>VS: similaritySearch (RAG context)
+    VS-->>ChatClient: relevant documents
+
+    ChatClient->>LLM: send prompt + context + tool definitions
+    LLM-->>ChatClient: tool_call: checkBookAvailability("Laskar Pelangi")
+
+    ChatClient->>LT: checkBookAvailability("Laskar Pelangi")
+    LT->>BR: findByTitleContainingIgnoreCase("Laskar Pelangi")
+    BR-->>LT: List of Book
+    LT-->>ChatClient: availability info string
+
+    ChatClient->>LLM: send tool result
+    LLM-->>ChatClient: final response text
+
+    ChatClient-->>CBS: response content
+    CBS->>CHS: saveMessage(session, ASSISTANT, response)
+    CBS-->>CC: response string
+    CC-->>User: JSON {response: "..."}

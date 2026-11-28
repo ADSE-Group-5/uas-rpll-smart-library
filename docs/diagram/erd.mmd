@@ -1,0 +1,60 @@
+erDiagram
+    CATEGORIES ||--o{ BOOKS : "has"
+    BOOKS ||--o{ LOANS : "borrowed in"
+    MEMBERS ||--o{ LOANS : "borrows"
+    CHAT_SESSIONS ||--o{ CHAT_MESSAGES : "contains"
+
+    CATEGORIES {
+        bigint id PK
+        varchar(100) name UK
+        varchar(500) description
+    }
+
+    BOOKS {
+        bigint id PK
+        varchar(200) title
+        varchar(150) author
+        varchar(20) isbn UK
+        varchar(2000) synopsis
+        int total_copies
+        int available_copies
+        int published_year
+        varchar(100) publisher
+        bigint category_id FK
+    }
+
+    MEMBERS {
+        bigint id PK
+        varchar(20) member_id UK
+        varchar(100) full_name
+        varchar(100) email UK
+        varchar(20) phone
+        date registration_date
+        boolean active
+    }
+
+    LOANS {
+        bigint id PK
+        bigint book_id FK
+        bigint member_id FK
+        date loan_date
+        date due_date
+        date return_date
+        varchar(20) status
+    }
+
+    CHAT_SESSIONS {
+        bigint id PK
+        varchar(50) session_id UK
+        varchar(100) user_name
+        timestamp created_at
+        timestamp last_active_at
+    }
+
+    CHAT_MESSAGES {
+        bigint id PK
+        bigint session_id FK
+        varchar(20) role
+        text content
+        timestamp timestamp
+    }

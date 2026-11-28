@@ -1,0 +1,150 @@
+classDiagram
+    class Category {
+        -Long id
+        -String name
+        -String description
+        -List~Book~ books
+    }
+
+    class Book {
+        -Long id
+        -String title
+        -String author
+        -String isbn
+        -String synopsis
+        -Integer totalCopies
+        -Integer availableCopies
+        -Integer publishedYear
+        -String publisher
+        -Category category
+        -List~Loan~ loans
+        +boolean isAvailable()
+    }
+
+    class Member {
+        -Long id
+        -String memberId
+        -String fullName
+        -String email
+        -String phone
+        -LocalDate registrationDate
+        -Boolean active
+        -List~Loan~ loans
+    }
+
+    class Loan {
+        -Long id
+        -Book book
+        -Member member
+        -LocalDate loanDate
+        -LocalDate dueDate
+        -LocalDate returnDate
+        -LoanStatus status
+    }
+
+    class LoanStatus {
+        <<enumeration>>
+        ACTIVE
+        RETURNED
+        OVERDUE
+    }
+
+    class ChatSession {
+        -Long id
+        -String sessionId
+        -String userName
+        -LocalDateTime createdAt
+        -LocalDateTime lastActiveAt
+        -List~ChatMessage~ messages
+    }
+
+    class ChatMessage {
+        -Long id
+        -ChatSession chatSession
+        -MessageRole role
+        -String content
+        -LocalDateTime timestamp
+    }
+
+    class MessageRole {
+        <<enumeration>>
+        USER
+        ASSISTANT
+    }
+
+    class BookRepository {
+        <<interface>>
+        +findByTitleContainingIgnoreCase(String) List~Book~
+        +findByAuthorContainingIgnoreCase(String) List~Book~
+        +findByCategoryId(Long) List~Book~
+        +findByIsbn(String) Optional~Book~
+        +findAvailableBooks() List~Book~
+        +searchByKeyword(String) List~Book~
+    }
+
+    class LoanRepository {
+        <<interface>>
+        +findActiveLoansByMemberId(String) List~Loan~
+        +findActiveLoansByBookId(Long) List~Loan~
+        +countActiveLoansByMemberId(String) long
+    }
+
+    class BookService {
+        -BookRepository bookRepository
+        +findAll() List~Book~
+        +findById(Long) Optional~Book~
+        +search(String) List~Book~
+    }
+
+    class LoanService {
+        -LoanRepository loanRepository
+        -BookRepository bookRepository
+        -MemberRepository memberRepository
+        +createLoan(String, Long) Loan
+        +returnBook(Long) Loan
+    }
+
+    class ChatbotService {
+        -ChatClient chatClient
+        -LibraryTools libraryTools
+        -VectorStore vectorStore
+        -ChatHistoryService chatHistoryService
+        +chat(String, String) String
+    }
+
+    class LibraryTools {
+        -BookRepository bookRepository
+        -LoanRepository loanRepository
+        +checkBookAvailability(String) String
+        +checkMemberLoanStatus(String) String
+        +searchBooks(String) String
+    }
+
+    class BookEmbeddingService {
+        -BookRepository bookRepository
+        -VectorStore vectorStore
+        +embedAllBooks() void
+        +searchSimilarBooks(String, int) List~Document~
+    }
+
+    class RagService {
+        -VectorStore vectorStore
+        -Resource libraryRulesResource
+        +ingestLibraryRules() void
+    }
+
+    Category "1" --> "*" Book
+    Book "1" --> "*" Loan
+    Member "1" --> "*" Loan
+    Loan --> LoanStatus
+    ChatSession "1" --> "*" ChatMessage
+    ChatMessage --> MessageRole
+    BookRepository ..> Book
+    LoanRepository ..> Loan
+    BookService --> BookRepository
+    LoanService --> LoanRepository
+    LoanService --> BookRepository
+    ChatbotService --> LibraryTools
+    LibraryTools --> BookRepository
+    LibraryTools --> LoanRepository
+    BookEmbeddingService --> BookRepository

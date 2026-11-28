@@ -1,0 +1,419 @@
+/* ============================================================
+   style.css — Gaya Akademik Laporan UAS RPLL
+   Asisten Perpustakaan Cerdas (Smart Library Assistant)
+   ============================================================ */
+
+/* ---------- @page rules ---------- */
+@page {
+  size: A4;
+  margin: 3cm 3cm 3cm 4cm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+  }
+}
+
+@page cover {
+  @bottom-center { content: none; }
+}
+
+@page roman {
+  @bottom-center {
+    content: counter(page, lower-roman);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+  }
+}
+
+@page main {
+  @bottom-center {
+    content: counter(page);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+  }
+}
+
+/* ---------- Base typography ---------- */
+html {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  text-align: justify;
+  color: #000;
+  counter-reset: chapter sub1 sub2 fignum tabnum codenum;
+}
+
+/* ---------- Screen-only wrapper ---------- */
+@media screen {
+  body {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 3cm 3cm 3cm 4cm;
+    background: #f8f8f8;
+  }
+  section {
+    background: #fff;
+    padding: 1cm;
+    margin-bottom: 1cm;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.12);
+  }
+}
+
+/* ---------- COVER ---------- */
+.cover {
+  page: cover;
+  break-after: page;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.cover .logo {
+  width: 3.5cm;
+  height: auto;
+  margin-bottom: 1cm;
+}
+
+.cover .title-label {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin-bottom: 0.5cm;
+}
+
+.cover .project-title {
+  font-size: 16pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.5;
+  margin: 0.5cm 0 1cm 0;
+}
+
+.cover .subtitle {
+  font-size: 12pt;
+  margin-bottom: 0.3cm;
+}
+
+.cover table.members {
+  margin: 0.5cm auto;
+  border-collapse: collapse;
+  font-size: 12pt;
+}
+
+.cover table.members td {
+  padding: 4pt 12pt;
+  text-align: left;
+}
+
+.cover .bottom-info {
+  margin-top: 1.5cm;
+  font-size: 12pt;
+  line-height: 1.8;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* ---------- ROMAN-NUMBERED SECTIONS (kata pengantar, daftar isi, dll.) ---------- */
+.front-matter {
+  page: roman;
+}
+
+.front-matter + .front-matter {
+  break-before: page;
+}
+
+/* ---------- CHAPTER SECTIONS ---------- */
+.chapter {
+  page: main;
+  break-before: page;
+  counter-reset: sub1 sub2 fignum tabnum codenum;
+  counter-increment: chapter;
+}
+
+/* Bab heading (h1) */
+.chapter > h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1cm;
+  line-height: 1.6;
+}
+
+/* Subbab heading (h2) */
+.chapter h2 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: left;
+  margin-top: 0.8cm;
+  margin-bottom: 0.3cm;
+  counter-increment: sub1;
+  counter-reset: sub2;
+}
+
+.chapter h2::before {
+  content: counter(chapter, upper-roman) "." counter(sub1) " ";
+}
+
+/* Sub-subbab (h3) */
+.chapter h3 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: left;
+  margin-top: 0.5cm;
+  margin-bottom: 0.3cm;
+  counter-increment: sub2;
+}
+
+.chapter h3::before {
+  content: counter(chapter, upper-roman) "." counter(sub1) "." counter(sub2) " ";
+}
+
+/* ---------- PARAGRAPHS ---------- */
+p {
+  margin: 0 0 0.4cm 0;
+  text-indent: 1.27cm;
+}
+
+p.no-indent,
+figure + p,
+.code-listing + p,
+h2 + p,
+h3 + p {
+  text-indent: 0;
+}
+
+/* ---------- FIGURES ---------- */
+figure {
+  text-align: center;
+  margin: 0.6cm 0;
+  counter-increment: fignum;
+  break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ccc;
+}
+
+figure img.no-border {
+  border: none;
+}
+
+figcaption {
+  font-size: 11pt;
+  margin-top: 0.3cm;
+  text-align: center;
+  text-indent: 0;
+}
+
+figcaption::before {
+  content: "Gambar " counter(chapter, upper-roman) "." counter(fignum) " ";
+  font-weight: bold;
+}
+
+/* ---------- TABLES ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5cm 0;
+  font-size: 11pt;
+  break-inside: avoid;
+}
+
+table caption {
+  font-size: 11pt;
+  text-align: center;
+  margin-bottom: 0.2cm;
+  font-weight: normal;
+  counter-increment: tabnum;
+  caption-side: top;
+}
+
+table caption::before {
+  content: "Tabel " counter(chapter, upper-roman) "." counter(tabnum) " ";
+  font-weight: bold;
+}
+
+th, td {
+  border: 1px solid #000;
+  padding: 5pt 8pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #e8e8e8;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ---------- CODE LISTINGS ---------- */
+.code-listing {
+  margin: 0.5cm 0;
+  break-inside: avoid;
+  counter-increment: codenum;
+}
+
+.code-listing .code-caption {
+  font-size: 10pt;
+  margin-bottom: 2pt;
+  text-indent: 0;
+}
+
+.code-listing .code-caption::before {
+  content: "Kode " counter(chapter, upper-roman) "." counter(codenum) " ";
+  font-weight: bold;
+}
+
+.code-listing .code-path {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 9pt;
+  color: #555;
+  margin-bottom: 2pt;
+  text-indent: 0;
+}
+
+.code-listing pre {
+  background-color: #f2f2f2;
+  border: 1px solid #ccc;
+  padding: 8pt;
+  overflow-x: auto;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 9pt;
+  line-height: 1.3;
+  margin: 0;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.code-listing pre code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ---------- TOC, LOF, LOT, LOC ---------- */
+.toc, .lof, .lot, .loc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc li, .lof li, .lot li, .loc li {
+  margin: 2pt 0;
+  text-indent: 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.toc .toc-text, .lof .item-text, .lot .item-text, .loc .item-text {
+  flex: 1;
+}
+
+.toc .toc-dots, .lof .item-dots, .lot .item-dots, .loc .item-dots {
+  flex: 1;
+  border-bottom: 1px dotted #999;
+  margin: 0 4pt;
+  min-width: 2cm;
+}
+
+.toc .toc-page, .lof .item-page, .lot .item-page, .loc .item-page {
+  white-space: nowrap;
+}
+
+.toc li.toc-chapter {
+  font-weight: bold;
+  margin-top: 4pt;
+}
+
+.toc li.toc-sub {
+  padding-left: 1cm;
+}
+
+.toc li.toc-subsub {
+  padding-left: 2cm;
+}
+
+/* ---------- FRONT-MATTER HEADINGS ---------- */
+.front-matter > h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0.8cm;
+}
+
+/* ---------- BIBLIOGRAPHY ---------- */
+.bibliography {
+  counter-reset: bibnum;
+}
+
+.bibliography p.bib-entry {
+  counter-increment: bibnum;
+  text-indent: -1cm;
+  padding-left: 1cm;
+  margin-bottom: 0.3cm;
+}
+
+.bibliography p.bib-entry::before {
+  content: "[" counter(bibnum) "] ";
+}
+
+/* ---------- PLACEHOLDER ---------- */
+.placeholder {
+  display: block;
+  background: #fffbe6;
+  border: 2px dashed #cc9900;
+  padding: 1cm;
+  text-align: center;
+  color: #996600;
+  font-style: italic;
+  margin: 0.5cm 0;
+}
+
+/* ---------- DIAGRAM (Mermaid/PlantUML rendered) ---------- */
+.diagram-container {
+  text-align: center;
+  margin: 0.5cm 0;
+}
+
+.diagram-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- UTILITY ---------- */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-bold { font-weight: bold; }
+.break-before { break-before: page; }
+.break-after { break-after: page; }
+.no-break { break-inside: avoid; }
+
+/* ---------- PRINT OVERRIDES ---------- */
+@media print {
+  body {
+    padding: 0;
+    margin: 0;
+    background: none;
+  }
+  section {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
