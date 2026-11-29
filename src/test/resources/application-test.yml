@@ -9,15 +9,12 @@ spring:
       ddl-auto: create-drop
 
   ai:
-    openai:
-      api-key: ${OPENAI_API_KEY:test-key}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:test-key}
+      base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com}
       chat:
-        options:
-          model: gpt-4o-mini
-      embedding:
-        options:
-          model: text-embedding-ada-002
+        model: ${ANTHROPIC_MODEL:claude-sonnet-5}
     vectorstore:
       pgvector:
         initialize-schema: true
-        dimensions: 1536
+        dimensions: 384

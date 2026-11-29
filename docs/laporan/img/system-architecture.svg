@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="100%" role="img" aria-label="Arsitektur Sistem Asisten Perpustakaan Cerdas">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      .container { fill: #f8fafc; stroke: #64748b; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .layer-client { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.8; }
+      .layer-ctrl { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.8; }
+      .layer-svc { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.8; }
+      .layer-ai { fill: #fefce8; stroke: #ca8a04; stroke-width: 1.8; }
+      .layer-repo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.8; }
+      .layer-db { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.8; }
+      .layer-ext { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.8; }
+      .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .text { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+      .small { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+      .conn { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .conn-one { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- Browser / Client -->
+  <rect x="165" y="16" width="360" height="56" rx="8" class="layer-client"/>
+  <text x="345" y="39" text-anchor="middle" class="title">Browser (Pengguna)</text>
+  <text x="345" y="57" text-anchor="middle" class="text">Antarmuka Web Thymeleaf + AJAX (/chat, /search, /books)</text>
+
+  <line x1="345" y1="74" x2="345" y2="106" class="conn"/>
+  <text x="355" y="94" class="small">HTTP / JSON</text>
+
+  <!-- Spring Boot Container -->
+  <rect x="24" y="108" width="632" height="304" rx="12" class="container"/>
+  <text x="42" y="128" class="title" style="font-size:12px; fill:#475569;">Spring Boot 4 + Spring AI 2.0 Application</text>
+
+  <!-- 1. Presentation Layer -->
+  <rect x="44" y="138" width="592" height="54" rx="8" class="layer-ctrl"/>
+  <text x="340" y="159" text-anchor="middle" class="title">Presentation Layer (Controller)</text>
+  <text x="340" y="178" text-anchor="middle" class="text">ChatController  •  SearchController  •  BookController</text>
+
+  <line x1="340" y1="194" x2="340" y2="216" class="conn"/>
+
+  <!-- 2. Business Logic & AI Layer -->
+  <rect x="44" y="218" width="286" height="96" rx="8" class="layer-svc"/>
+  <text x="187" y="239" text-anchor="middle" class="title">Business Logic Layer (Service)</text>
+  <text x="187" y="259" text-anchor="middle" class="text">ChatbotService • BookService</text>
+  <text x="187" y="276" text-anchor="middle" class="text">LoanService • MemberService</text>
+  <text x="187" y="293" text-anchor="middle" class="text">CategoryService • ChatHistoryService</text>
+
+  <rect x="350" y="218" width="286" height="96" rx="8" class="layer-ai"/>
+  <text x="493" y="239" text-anchor="middle" class="title">AI Layer (Spring AI)</text>
+  <text x="493" y="259" text-anchor="middle" class="text">AiConfig (ChatClient, ChatMemory)</text>
+  <text x="493" y="276" text-anchor="middle" class="text">LibraryTools (@Tool) • RagService</text>
+  <text x="493" y="293" text-anchor="middle" class="text">BookEmbeddingService</text>
+
+  <line x1="332" y1="266" x2="348" y2="266" class="conn"/>
+
+  <line x1="187" y1="316" x2="187" y2="338" class="conn"/>
+  <line x1="493" y1="316" x2="493" y2="338" class="conn"/>
+
+  <!-- 3. Data Access Layer -->
+  <rect x="44" y="340" width="376" height="56" rx="8" class="layer-repo"/>
+  <text x="232" y="361" text-anchor="middle" class="title">Data Access Layer (Repository)</text>
+  <text x="232" y="379" text-anchor="middle" class="small">BookRepo • LoanRepo • MemberRepo • CategoryRepo • ChatRepo</text>
+
+  <rect x="434" y="340" width="202" height="56" rx="8" class="layer-repo"/>
+  <text x="535" y="361" text-anchor="middle" class="title">Vector Store Abstraction</text>
+  <text x="535" y="379" text-anchor="middle" class="small">Spring AI PgVectorStore</text>
+
+  <line x1="232" y1="398" x2="232" y2="434" class="conn"/>
+  <line x1="535" y1="398" x2="535" y2="434" class="conn"/>
+
+  <!-- PostgreSQL + pgvector -->
+  <rect x="84" y="436" width="520" height="68" rx="8" class="layer-db"/>
+  <text x="344" y="460" text-anchor="middle" class="title">PostgreSQL 16 + pgvector (Docker)</text>
+  <text x="344" y="480" text-anchor="middle" class="text">Tabel Relasional (books, loans, members, chat_*)  |  vector_store (HNSW Index)</text>
+
+  <!-- External AI / Model Boxes -->
+  <rect x="688" y="180" width="152" height="70" rx="8" class="layer-ext"/>
+  <text x="764" y="204" text-anchor="middle" class="title">LLM API</text>
+  <text x="764" y="222" text-anchor="middle" class="text">Claude / OpenAI</text>
+  <text x="764" y="238" text-anchor="middle" class="small">(ChatModel &amp; Tools)</text>
+
+  <rect x="688" y="274" width="152" height="70" rx="8" class="layer-ext"/>
+  <text x="764" y="298" text-anchor="middle" class="title">Embedding Model</text>
+  <text x="764" y="316" text-anchor="middle" class="text">Transformers ONNX</text>
+  <text x="764" y="332" text-anchor="middle" class="small">(all-MiniLM-L6-v2)</text>
+
+  <line x1="638" y1="240" x2="686" y2="215" class="conn"/>
+  <line x1="638" y1="290" x2="686" y2="309" class="conn"/>
+</svg>

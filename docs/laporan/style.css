@@ -132,6 +132,10 @@ body {
   break-before: page;
 }
 
+#daftar-pustaka, #lampiran {
+  page: main;
+}
+
 /* ---------- CHAPTER SECTIONS ---------- */
 .chapter {
   page: main;
@@ -319,18 +323,20 @@ th {
 }
 
 .toc .toc-text, .lof .item-text, .lot .item-text, .loc .item-text {
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 .toc .toc-dots, .lof .item-dots, .lot .item-dots, .loc .item-dots {
-  flex: 1;
-  border-bottom: 1px dotted #999;
-  margin: 0 4pt;
-  min-width: 2cm;
+  flex: 1 1 auto;
+  border-bottom: 1px dotted #666;
+  margin: 0 6pt;
+  min-width: 1cm;
 }
 
 .toc .toc-page, .lof .item-page, .lot .item-page, .loc .item-page {
+  flex: 0 0 auto;
   white-space: nowrap;
+  text-align: right;
 }
 
 .toc li.toc-chapter {

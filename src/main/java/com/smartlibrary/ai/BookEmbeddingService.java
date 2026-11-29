@@ -56,7 +56,7 @@ public class BookEmbeddingService {
                 org.springframework.ai.vectorstore.SearchRequest.builder()
                         .query(query)
                         .topK(topK)
-                        .similarityThreshold(0.7)
+                        .similarityThreshold(0.25)
                         .filterExpression("type == 'book'")
                         .build()
         );

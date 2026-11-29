@@ -27,8 +27,8 @@ public class ChatbotService {
 
         QuestionAnswerAdvisor ragAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
                 .searchRequest(SearchRequest.builder()
-                        .similarityThreshold(0.7)
-                        .topK(3)
+                        .similarityThreshold(0.25)
+                        .topK(4)
                         .build())
                 .build();
 

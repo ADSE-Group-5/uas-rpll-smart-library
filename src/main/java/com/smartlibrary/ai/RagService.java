@@ -36,7 +36,10 @@ public class RagService {
         List<Document> rawDocuments = textReader.read();
         log.info("Berhasil membaca {} dokumen dari file tata tertib.", rawDocuments.size());
 
-        TokenTextSplitter splitter = new TokenTextSplitter();
+        TokenTextSplitter splitter = TokenTextSplitter.builder()
+                .withChunkSize(150)
+                .withMinChunkSizeChars(50)
+                .build();
         List<Document> chunks = splitter.apply(rawDocuments);
         log.info("Dokumen dipecah menjadi {} bagian.", chunks.size());
 

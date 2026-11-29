@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 715" width="100%" role="img" aria-label="Activity Diagram Alur Chatbot">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      .action { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; }
+      .action-ai { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.8; }
+      .action-db { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.8; }
+      .action-tool { fill: #fefce8; stroke: #ca8a04; stroke-width: 1.8; }
+      .diamond { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.8; }
+      .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #1e293b; }
+      .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .guard { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #b45309; }
+      .flow { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- Start Node -->
+  <circle cx="250" cy="24" r="11" fill="#1e293b"/>
+  <line x1="250" y1="35" x2="250" y2="58" class="flow"/>
+
+  <!-- 1. Pengguna mengirim pesan -->
+  <rect x="115" y="60" width="270" height="44" rx="14" class="action"/>
+  <text x="250" y="87" text-anchor="middle" class="label">Pengguna mengirim pesan</text>
+  <line x1="250" y1="104" x2="250" y2="128" class="flow"/>
+
+  <!-- 2. Simpan pesan ke DB -->
+  <rect x="115" y="130" width="270" height="44" rx="14" class="action-db"/>
+  <text x="250" y="157" text-anchor="middle" class="label">Simpan pesan ke DB</text>
+  <line x1="250" y1="174" x2="250" y2="198" class="flow"/>
+
+  <!-- 3. Susun prompt dengan Advisor -->
+  <rect x="95" y="200" width="310" height="52" rx="14" class="action-ai"/>
+  <text x="250" y="222" text-anchor="middle" class="label">Susun prompt dengan Advisor</text>
+  <text x="250" y="240" text-anchor="middle" class="sub">QuestionAnswerAdvisor (RAG) &amp; ChatMemory</text>
+  <line x1="250" y1="252" x2="250" y2="278" class="flow"/>
+
+  <!-- 4. Decision: Model memanggil tool? -->
+  <polygon points="250,280 345,325 250,370 155,325" class="diamond"/>
+  <text x="250" y="321" text-anchor="middle" class="label">Model memanggil</text>
+  <text x="250" y="338" text-anchor="middle" class="label">tool?</text>
+
+  <!-- [Ya] Branch -->
+  <line x1="345" y1="325" x2="458" y2="325" class="flow"/>
+  <text x="398" y="315" text-anchor="middle" class="guard">[Ya]</text>
+
+  <!-- 5a. Eksekusi tool method -->
+  <rect x="460" y="298" width="260" height="54" rx="14" class="action-tool"/>
+  <text x="590" y="321" text-anchor="middle" class="label">Eksekusi tool method</text>
+  <text x="590" y="339" text-anchor="middle" class="sub">LibraryTools &amp; akses database</text>
+  <line x1="590" y1="352" x2="590" y2="384" class="flow"/>
+
+  <!-- 5b. Kirim hasil ke model -->
+  <rect x="460" y="386" width="260" height="46" rx="14" class="action-tool"/>
+  <text x="590" y="414" text-anchor="middle" class="label">Kirim hasil ke model</text>
+
+  <!-- Merge from [Ya] branch to Model menghasilkan jawaban -->
+  <path d="M 590 432 L 590 478 L 387 478" class="flow"/>
+
+  <!-- [Tidak] Branch -->
+  <line x1="250" y1="370" x2="250" y2="452" class="flow"/>
+  <text x="218" y="414" text-anchor="middle" class="guard">[Tidak]</text>
+
+  <!-- 6. Model menghasilkan jawaban -->
+  <rect x="115" y="454" width="270" height="46" rx="14" class="action-ai"/>
+  <text x="250" y="482" text-anchor="middle" class="label">Model menghasilkan jawaban</text>
+  <line x1="250" y1="500" x2="250" y2="524" class="flow"/>
+
+  <!-- 7. Simpan jawaban ke DB -->
+  <rect x="115" y="526" width="270" height="44" rx="14" class="action-db"/>
+  <text x="250" y="553" text-anchor="middle" class="label">Simpan jawaban ke DB</text>
+  <line x1="250" y1="570" x2="250" y2="594" class="flow"/>
+
+  <!-- 8. Tampilkan jawaban -->
+  <rect x="115" y="596" width="270" height="44" rx="14" class="action"/>
+  <text x="250" y="623" text-anchor="middle" class="label">Tampilkan jawaban ke pengguna</text>
+  <line x1="250" y1="640" x2="250" y2="664" class="flow"/>
+
+  <!-- Final Node -->
+  <circle cx="250" cy="680" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="250" cy="680" r="7.5" fill="#1e293b"/>
+</svg>
